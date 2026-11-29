@@ -154,6 +154,9 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 creature_template_addon "entry = 45322 AND auras = '84717 27985'" 1
     check_rows_where mangos3 creature_template "Entry = 45322 AND UnitFlags = 33554520" 1
     check_rows_where mangos3 creature_template "Entry IN (31216, 47243, 47244) AND AIName = 'MirrorImageAI' AND UnitFlags = 0 AND ExtraFlags & 131072 AND Expansion = 3" 3
+    check_rows_where mangos3 creature_template "Entry IN (2673, 2674, 12426, 17578, 24792, 30527, 31143, 31144, 31146, 32541, 32542, 32543, 32545, 32546, 32666, 32667, 44171, 44389, 44548, 44614, 44703, 44794, 44820, 44848, 44937, 46647, 48304, 38038) AND ExtraFlags & 524288" 28
+    check_rows_where mangos3 creature_template "ExtraFlags & 524288" 28
+    check_rows_where mangos3 creature_template "Entry IN (2673, 2674, 12426, 17578, 24792, 30527, 31143, 31144, 31146, 32541, 32542, 32543, 32545, 32546, 32666, 32667, 44171, 44389, 44548, 44614, 44703, 44794, 44820, 44848, 44937, 46647, 48304) AND ExtraFlags & 262144" 24
     check_rows_where mangos3 spell_script_target "entry = 58836 AND type = 1 AND targetEntry IN (31216, 47243, 47244)" 3
     check_rows_where mangos3 creature_template_spells "entry = 2523 AND spell1 = 3606" 1
     check_rows_where mangos3 item_sparse "entry = 71953 AND name = 'Fallen Adventurer''s Journal'" 1
