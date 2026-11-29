@@ -148,6 +148,8 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_proc_event "(entry = 33191 AND SchoolMask = 127 AND SpellFamilyName = 0 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskC0 = 0 AND procFlags = 0 AND procEx = 2) OR (entry = 14910 AND SpellFamilyName = 6 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskC0 = 0 AND SpellFamilyMaskC1 = 65536 AND procFlags = 0 AND procEx = 0) OR (entry = 87192 AND SpellFamilyName = 6 AND SpellFamilyMaskA0 = 8192 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskC0 = 0 AND procFlags = 0 AND procEx = 2)" 3
     check_rows_where mangos3 spell_proc_event "entry IN (78228, 33371, 87195)" 0
     check_rows_where mangos3 spell_proc_event "entry = 63625 AND SpellFamilyName = 6 AND SpellFamilyMaskA0 = 33554432 AND procFlags = 65536 AND procEx = 0 AND CustomChance = 100" 1
+    check_rows_where mangos3 spell_proc_event "entry = 63320" 0
+    check_rows_where mangos3 spell_proc_event "entry IN (85767, 85768) AND SchoolMask = 0 AND SpellFamilyName = 0 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskC0 = 0 AND procFlags = 0 AND procEx = 2 AND CustomChance = 0" 2
     check_rows_where mangos3 npc_spellclick_spells "npc_entry = 31897 AND spell_id = 60123 AND quest_start = 0 AND cast_flags = 2 AND condition_id = 0" 1
     check_rows_where mangos3 creature_template_addon "entry = 44214 AND auras = '82690 27985'" 1
     check_rows_where mangos3 creature_template "Entry = 44199 AND UnitFlags = 33554520 AND ModelId1 = 34997" 1
@@ -158,6 +160,9 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 creature_template "ExtraFlags & 524288" 28
     check_rows_where mangos3 creature_template "Entry IN (2673, 2674, 12426, 17578, 24792, 30527, 31143, 31144, 31146, 32541, 32542, 32543, 32545, 32546, 32666, 32667, 44171, 44389, 44548, 44614, 44703, 44794, 44820, 44848, 44937, 46647, 48304) AND ExtraFlags & 262144" 24
     check_rows_where mangos3 spell_script_target "entry = 58836 AND type = 1 AND targetEntry IN (31216, 47243, 47244)" 3
+    check_rows_where mangos3 creature_template_addon "entry = 89 AND auras = '19483'" 1
+    check_rows_where mangos3 creature_template "(Entry = 89 AND AIName = 'InfernalAI') OR (Entry = 11859 AND AIName = 'DoomguardAI')" 2
+    check_rows_where mangos3 creature_ai_scripts "creature_id IN (89, 11859)" 0
     check_rows_where mangos3 creature_template_spells "entry = 2523 AND spell1 = 3606" 1
     check_rows_where mangos3 item_sparse "entry = 71953 AND name = 'Fallen Adventurer''s Journal'" 1
     check_rows_where mangos3 creature_template "Entry = 6 AND CreatureType = 7 AND Family = 0" 1
