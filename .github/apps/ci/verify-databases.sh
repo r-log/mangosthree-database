@@ -163,6 +163,8 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 creature_template_addon "entry = 89 AND auras = '19483'" 1
     check_rows_where mangos3 creature_template "(Entry = 89 AND AIName = 'InfernalAI') OR (Entry = 11859 AND AIName = 'DoomguardAI')" 2
     check_rows_where mangos3 creature_ai_scripts "creature_id IN (89, 11859)" 0
+    check_rows_where mangos3 spell_proc_event "entry = 47195 AND SpellFamilyName = 5 AND SpellFamilyMaskA0 = 2 AND Cooldown = 0" 1
+    check_rows_where mangos3 spell_proc_event "entry = 47201 AND SpellFamilyName = 5 AND SpellFamilyMaskA0 = 8 AND SpellFamilyMaskA1 = 8 AND SpellFamilyMaskA2 = 8 AND SpellFamilyMaskB0 = 262144 AND procEx = 65536" 1
     check_rows_where mangos3 creature_template_spells "entry = 2523 AND spell1 = 3606" 1
     check_rows_where mangos3 item_sparse "entry = 71953 AND name = 'Fallen Adventurer''s Journal'" 1
     check_rows_where mangos3 creature_template "Entry = 6 AND CreatureType = 7 AND Family = 0" 1
