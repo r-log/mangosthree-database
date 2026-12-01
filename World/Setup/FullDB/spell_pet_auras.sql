@@ -59,6 +59,7 @@ INSERT INTO `spell_pet_auras` (`spell`, `effectId`, `pet`, `aura`) VALUES
 (23823,0,17252,35704),
 (23824,0,17252,35705),
 (23825,0,17252,35706),
+(47236,0,0,53646),
 (58228,0,19668,57989);
 /*!40000 ALTER TABLE `spell_pet_auras` ENABLE KEYS */;
 UNLOCK TABLES;
