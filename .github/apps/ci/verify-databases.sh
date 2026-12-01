@@ -173,6 +173,14 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_bonus_data "(entry = 30213 AND ROUND(ap_bonus, 3) = 0.264) OR (entry = 89753 AND ROUND(ap_bonus, 3) = 0.231)" 2
     check_rows_where mangos3 creature_template "Entry = 46157 AND AIName = 'HandOfGuldanAI'" 1
     check_rows_where mangos3 npc_spellclick_spells "npc_entry = 46157" 0
+    check_rows_where mangos3 spell_proc_event "entry = 17793 AND SpellFamilyName = 5 AND SpellFamilyMaskA0 = 1 AND SpellFamilyMaskB0 = 64 AND SpellFamilyMaskB1 = 64 AND SpellFamilyMaskB2 = 64 AND procEx = 0" 1
+    check_rows_where mangos3 spell_proc_event "entry = 30293 AND SpellFamilyMaskA0 = 128 AND SpellFamilyMaskA1 = 0 AND SpellFamilyMaskA2 = 0 AND SpellFamilyMaskB0 = 131200 AND SpellFamilyMaskB1 = 0 AND SpellFamilyMaskB2 = 0" 1
+    check_rows_where mangos3 spell_proc_event "entry = 54278 AND SchoolMask = 0 AND SpellFamilyName = 5 AND SpellFamilyMaskA0 = 4096 AND procEx = 0" 1
+    check_rows_where mangos3 spell_proc_event "entry = 30299 AND SchoolMask = 126 AND procFlags = 664232 AND procEx = 16387 AND CustomChance = 50" 1
+    check_rows_where mangos3 spell_proc_event "entry = 30301" 0
+    check_rows_where mangos3 spell_proc_event "entry = 17767 AND SpellFamilyMaskA0 = 33554432 AND procFlags = 524288 AND procEx = 262144 AND CustomChance = 100" 1
+    check_rows_where mangos3 spell_proc_event "(entry = 18119 AND SpellFamilyMaskB0 = 128 AND procFlags = 65536) OR (entry = 47283 AND procFlags = 65536 AND procEx = 524288 AND CustomChance = 100) OR (entry = 91986 AND SpellFamilyMaskB0 = 128 AND procFlags = 0)" 3
+    check_rows_where mangos3 spell_proc_event "(entry = 85113 AND SpellFamilyMaskA0 = 32 AND SpellFamilyMaskB0 = 8388608 AND CustomChance = 100) OR (entry = 85466 AND SchoolMask = 127 AND SpellFamilyName = 0)" 2
     check_rows_where mangos3 creature_template_spells "entry = 2523 AND spell1 = 3606" 1
     check_rows_where mangos3 item_sparse "entry = 71953 AND name = 'Fallen Adventurer''s Journal'" 1
     check_rows_where mangos3 creature_template "Entry = 6 AND CreatureType = 7 AND Family = 0" 1
