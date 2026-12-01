@@ -131,8 +131,8 @@ check_rows_where mangos3 spell_template "id IN (37264, 37278, 37365)" 0
 check_rows_where mangos3 spell_template "id IN (110158, 111533) AND attr = 2843738368 AND duration_index = 36 AND effect0 = 6 AND effect0_apply_aura_name = 4 AND effect0_radius_idx = 28" 2
 check_rows_where mangos3 spell_template "id = 37814 AND attr = 256 AND attr_ex = 268435456 AND effect0 = 0 AND effect0_trigger_spell = 0" 1
 if [ $populate = 1 ]; then
-    check_rows_where mangos3 spell_bonus_data "ap_bonus <> 0 OR ap_dot_bonus <> 0" 26
-    check_rows_where mangos3 spell_bonus_data "entry > 0" 43
+    check_rows_where mangos3 spell_bonus_data "ap_bonus <> 0 OR ap_dot_bonus <> 0" 28
+    check_rows_where mangos3 spell_bonus_data "entry > 0" 45
     check_rows_where mangos3 spell_bonus_data "entry = 31707 AND ROUND(direct_bonus, 3) = 0.833 AND dot_bonus = 0" 1
     check_rows_where mangos3 spell_proc_event "entry IN (44445, 11095, 29074, 64343, 79683)" 5
     check_rows_where mangos3 spell_proc_event "entry = 48108" 0
@@ -165,6 +165,14 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 creature_ai_scripts "creature_id IN (89, 11859)" 0
     check_rows_where mangos3 spell_proc_event "entry = 47195 AND SpellFamilyName = 5 AND SpellFamilyMaskA0 = 2 AND Cooldown = 0" 1
     check_rows_where mangos3 spell_proc_event "entry = 47201 AND SpellFamilyName = 5 AND SpellFamilyMaskA0 = 8 AND SpellFamilyMaskA1 = 8 AND SpellFamilyMaskA2 = 8 AND SpellFamilyMaskB0 = 262144 AND procEx = 65536" 1
+    check_rows_where mangos3 spell_proc_event "entry = 47245 AND SchoolMask = 0 AND SpellFamilyName = 5 AND SpellFamilyMaskA0 = 4 AND SpellFamilyMaskA1 = 0 AND SpellFamilyMaskB0 = 0 AND procFlags = 0" 1
+    check_rows_where mangos3 spell_proc_event "entry IN (47383, 71162, 71165) AND SpellFamilyName = 5 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskC0 = 0 AND procFlags = 65536 AND procEx = 524288 AND CustomChance = IF(entry = 71165, 100, 0)" 3
+    check_rows_where mangos3 spell_proc_event "(entry = 85103 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskA1 = 2097152) OR (entry = 85106 AND SpellFamilyMaskA0 = 2097153 AND SpellFamilyMaskB0 = 192)" 2
+    check_rows_where mangos3 spell_proc_event "entry = 91702 AND SpellFamilyName = 5 AND SpellFamilyMaskA0 = 12288 AND SpellFamilyMaskB0 = 4194304 AND SpellFamilyMaskC0 = 201326592 AND procFlags = 0 AND procEx = 2" 1
+    check_rows_where mangos3 spell_pet_auras "spell = 47236 AND effectId = 0 AND pet = 0 AND aura = 53646" 1
+    check_rows_where mangos3 spell_bonus_data "(entry = 30213 AND ROUND(ap_bonus, 3) = 0.264) OR (entry = 89753 AND ROUND(ap_bonus, 3) = 0.231)" 2
+    check_rows_where mangos3 creature_template "Entry = 46157 AND AIName = 'HandOfGuldanAI'" 1
+    check_rows_where mangos3 npc_spellclick_spells "npc_entry = 46157" 0
     check_rows_where mangos3 creature_template_spells "entry = 2523 AND spell1 = 3606" 1
     check_rows_where mangos3 item_sparse "entry = 71953 AND name = 'Fallen Adventurer''s Journal'" 1
     check_rows_where mangos3 creature_template "Entry = 6 AND CreatureType = 7 AND Family = 0" 1

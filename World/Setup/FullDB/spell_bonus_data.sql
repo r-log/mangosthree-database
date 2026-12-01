@@ -48,6 +48,7 @@ INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`
 (19306,0,0,0.2,0,'Counterattack - attack power'),
 (19434,0,0,0.724,0,'Aimed Shot - RAP*0.724; Wowhead 2012-05-12'),
 (20187,0,0,0.2,0,'Judgement of Righteousness - 1+0.2*AP+0.32*SPH; Wowhead 2011-01-28'),
+(30213,0,0,0.264,0,'Legion Strike - 0.264*pet AP (4.3.4 text)'),
 (31707,0.833,0,0,0,'Waterbolt - override 0.833*pet SP'),
 (33110,0.318,0,0,0,'Prayer of Mending heal - override 0.318*SP'),
 (33745,0,0,0.0552,0.00369,'Lacerate - AP*0.0552, 5*(m1+AP*0.00369) over 5 ticks; Wowhead 2012-05-03'),
@@ -68,6 +69,7 @@ INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`
 (77758,0,0,0.0982,0.0167,'Thrash - AP*0.0982, (AP*0.0167+m2)*3 over 3 ticks; Wowhead 2012-05-12'),
 (77767,0,0,0.017,0,'Cobra Shot - RAP*0.017; Wowhead 2012-05-12'),
 (82928,0,0,0.724,0,'Aimed Shot! - RAP*0.724; Wowhead 2012-05-22'),
+(89753,0,0,0.231,0,'Felstorm tick - 0.231*pet AP (89753 text; 89751 says 0.33)'),
 (91711,0.807,0,0,0,'Nether Ward - absorb 0.807*SP'),
 (96263,0,0,2.8,0,'Sacred Shield - absorb 2.8*AP');
 /*!40000 ALTER TABLE `spell_bonus_data` ENABLE KEYS */;
