@@ -9,8 +9,9 @@
 -- and Earth Elemental Totems (15439, 15430) lose their 3.3.5 rows:
 -- the shaman calls the Greater elementals himself. The two
 -- elementals and the Spirit Wolf take their AI names, the elementals
--- the expansion of their level. The update can run again after a
--- failure.
+-- the expansion of their level. The glyph's reflect spends its
+-- charge on a reflect, as Spell Reflection's does. The update can
+-- run again after a failure.
 -- ----------------------------------------------------------------
 DROP PROCEDURE IF EXISTS `update_mangos`;
 
@@ -67,6 +68,14 @@ BEGIN
         UPDATE `creature_template` SET `AIName` = 'FireElementalAI', `Expansion` = 3 WHERE `Entry` = 15438;
         UPDATE `creature_template` SET `AIName` = 'EarthElementalAI', `Expansion` = 3 WHERE `Entry` = 15352;
         UPDATE `creature_template` SET `AIName` = 'SpiritWolfAI' WHERE `Entry` = 29264;
+        -- Grounding's glyph reflect: its charge goes on a reflect (procEx
+        -- 2048), as Spell Reflection's (23920); without a row no reflect
+        -- can spend it.
+        DELETE FROM `spell_proc_event` WHERE `entry` = 89523;
+        INSERT INTO `spell_proc_event` (`entry`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMaskA0`, `SpellFamilyMaskA1`, `SpellFamilyMaskA2`,
+            `SpellFamilyMaskB0`, `SpellFamilyMaskB1`, `SpellFamilyMaskB2`, `SpellFamilyMaskC0`, `SpellFamilyMaskC1`, `SpellFamilyMaskC2`,
+            `procFlags`, `procEx`, `ppmRate`, `CustomChance`, `Cooldown`) VALUES
+            (89523, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2048, 0, 0, 0);
 
         INSERT INTO `db_version` VALUES (@cNewVersion, @cNewStructure,
             @cNewContent, @cNewDescription, @cNewComment);
