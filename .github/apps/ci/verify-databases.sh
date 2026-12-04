@@ -194,6 +194,8 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_proc_event "entry IN (51528, 51529, 51530) AND SchoolMask = 127 AND SpellFamilyName = 0 AND procFlags = 0 AND procEx = 16387 AND ppmRate = CASE entry WHEN 51528 THEN 3 WHEN 51529 THEN 6 ELSE 10 END" 3
     check_rows_where mangos3 spell_proc_event "entry = 16180 AND SpellFamilyName = 11 AND SpellFamilyMaskA0 = 448 AND SpellFamilyMaskC0 = 327696 AND procEx = 2" 1
     check_rows_where mangos3 spell_proc_event "entry = 16176 AND SpellFamilyMaskA0 = 131520 AND SpellFamilyMaskA1 = 448 AND SpellFamilyMaskB0 = 524288 AND SpellFamilyMaskC0 = 8716368 AND SpellFamilyMaskC1 = 8716304 AND procEx = 3" 1
+    check_rows_where mangos3 spell_proc_event "(entry = 51556 AND SpellFamilyMaskA0 = 192 AND SpellFamilyMaskC0 = 327696 AND procEx = 2) OR (entry = 82984 AND SpellFamilyName = 11 AND SpellFamilyMaskA0 = 1 AND SpellFamilyMaskC0 = 0 AND procFlags = 0) OR (entry = 52007 AND CustomChance = 100)" 3
+    check_rows_where mangos3 creature_template_spells "entry = 53006 AND spell1 = 98007 AND spell2 = 98017" 1
     check_rows_where mangos3 creature_template_spells "entry = 2523 AND spell1 = 3606" 1
     check_rows_where mangos3 item_sparse "entry = 71953 AND name = 'Fallen Adventurer''s Journal'" 1
     check_rows_where mangos3 creature_template "Entry = 6 AND CreatureType = 7 AND Family = 0" 1
