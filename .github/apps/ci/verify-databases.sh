@@ -197,6 +197,10 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_proc_event "(entry = 51556 AND SpellFamilyMaskA0 = 192 AND SpellFamilyMaskC0 = 327696 AND procEx = 2) OR (entry = 82984 AND SpellFamilyName = 11 AND SpellFamilyMaskA0 = 1 AND SpellFamilyMaskC0 = 0 AND procFlags = 0) OR (entry = 52007 AND CustomChance = 100)" 3
     check_rows_where mangos3 creature_template_spells "entry = 53006 AND spell1 = 98007 AND spell2 = 98017" 1
     check_rows_where mangos3 spell_proc_event "entry = 58357" 0
+    check_rows_where mangos3 spell_proc_event "entry = 56636 AND Cooldown = 5000" 1
+    check_rows_where mangos3 spell_proc_event "entry IN (12322, 46867, 84583) AND SchoolMask = 0 AND SpellFamilyName = 4 AND SpellFamilyMaskA0 = 33554432 AND ((entry = 12322 AND SpellFamilyMaskB0 = 1536 AND procEx = 0 AND ppmRate = 0) OR (entry = 46867 AND SpellFamilyMaskB0 = 0 AND procEx = 2) OR (entry = 84583 AND SpellFamilyMaskB0 = 0 AND procEx = 0))" 3
+    check_rows_where mangos3 spell_proc_event "entry = 50685 AND SpellFamilyName = 4 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskA1 = 64 AND procEx = 2" 1
+    check_rows_where mangos3 spell_proc_event "entry IN (52437, 64976, 58372, 56611, 84587, 84588, 85741, 85742, 50686, 50687)" 0
     check_rows_where mangos3 spell_proc_event "Cooldown > 0 AND Cooldown < 1000" 0
     check_rows_where mangos3 spell_proc_event "(entry = 52127 AND Cooldown = 3500) OR (entry = 11213 AND Cooldown = 15000) OR (entry = 30881 AND Cooldown = 30000)" 3
     check_rows_where mangos3 creature_template_spells "entry = 2523 AND spell1 = 3606" 1
