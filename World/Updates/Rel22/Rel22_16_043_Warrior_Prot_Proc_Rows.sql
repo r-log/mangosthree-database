@@ -28,6 +28,12 @@
 -- (a hit, crit, dodge, parry or block; procEx 115); the server's
 -- Sentinel script adds the rage.
 --
+-- Gag Order (12311, 12958): "Your Pummel and Heroic Throw". Its row named
+-- Pummel by the 3.3.5 mask (word 0 0x800); the 4.3.4 client data gives
+-- Pummel 6552 word 0 0x8, so Pummel never silenced. The row keeps Heroic
+-- Throw (word 1 0x1) and names Pummel by 0x8. The second rank takes the
+-- first rank's row.
+--
 -- Warbringer (57499): its 3.3.5 row named Charge, Intercept and
 -- Intervene on every effect. The 4.3.4 data names Intervene alone,
 -- and the server frees the warrior at Intervene's cast, so the row
@@ -83,6 +89,10 @@ BEGIN
         (46945,0,4,0,0,0,65536,0,0,0,0,0,16384,0,0,0,0),
         (80979,0,4,0,128,0,0,0,0,0,0,0,0,0,0,0,0),
         (84604,0,0,0,0,0,0,0,0,0,0,0,0,32,0,0,0);
+
+        -- Gag Order from Pummel (word 0 0x8) and Heroic Throw (word 1 0x1).
+        UPDATE `spell_proc_event` SET `SpellFamilyMaskA0` = 8, `SpellFamilyMaskA1` = 8, `SpellFamilyMaskA2` = 8
+            WHERE `entry` = 12311;
 
         -- Warbringer's Wrath masks; Devastate's bonus threat.
         DELETE FROM `spell_proc_event` WHERE `entry` = 57499;
