@@ -211,6 +211,14 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_proc_event "entry = 12329 AND SpellFamilyName = 4 AND SpellFamilyMaskA0 = 4194304 AND SpellFamilyMaskB0 = 4" 1
     check_rows_where mangos3 spell_proc_event "entry = 46910 AND ppmRate = 5.5 AND procFlags = 0 AND procEx = 0" 1
     check_rows_where mangos3 spell_proc_event "entry = 81913 AND SchoolMask = 127 AND SpellFamilyName = 0 AND procFlags = 664232 AND Cooldown = 120000" 1
+    check_rows_where mangos3 spell_proc_event "entry = 12298 AND SchoolMask = 127 AND procEx = 64" 1
+    check_rows_where mangos3 spell_proc_event "entry = 29598 AND SpellFamilyName = 4 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskA2 = 4096 AND procFlags = 0" 1
+    check_rows_where mangos3 spell_proc_event "entry = 84604 AND SpellFamilyName = 0 AND SpellFamilyMaskA0 = 0 AND procEx = 32" 1
+    check_rows_where mangos3 spell_proc_event "entry = 46945 AND SpellFamilyName = 4 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskB0 = 65536 AND procFlags = 16384" 1
+    check_rows_where mangos3 spell_proc_event "entry = 80979 AND SpellFamilyName = 4 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskA1 = 128 AND procEx = 0" 1
+    check_rows_where mangos3 spell_proc_event "entry = 29144 AND SpellFamilyName = 0 AND procFlags = 0 AND procEx = 115" 1
+    check_rows_where mangos3 spell_proc_event "entry IN (57499, 12724, 12725, 84607, 84608, 84621, 46949, 80980)" 0
+    check_rows_where mangos3 spell_threat "entry = 20243" 0
     check_rows_where mangos3 spell_proc_event "Cooldown > 0 AND Cooldown < 1000" 0
     check_rows_where mangos3 spell_proc_event "(entry = 52127 AND Cooldown = 3500) OR (entry = 11213 AND Cooldown = 15000) OR (entry = 30881 AND Cooldown = 30000)" 3
     check_rows_where mangos3 creature_template_spells "entry = 2523 AND spell1 = 3606" 1
