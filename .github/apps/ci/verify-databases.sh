@@ -140,6 +140,8 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_proc_event "entry = 79684 AND SpellFamilyName = 3 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskC0 = 0 AND procFlags = 0 AND procEx = 524288" 1
     check_rows_where mangos3 spell_proc_event "SpellFamilyMaskC0 = 16384 AND ((entry = 44543 AND procEx = 3) OR (entry = 44546 AND procEx = 524288))" 2
     check_rows_where mangos3 spell_proc_event "entry IN (44543, 44546, 44561, 11175) AND procEx IN (3, 524288)" 4
+    check_rows_where mangos3 spell_proc_event "entry = 11175 AND SchoolMask = 127 AND SpellFamilyName = 3 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskA1 = 0 AND SpellFamilyMaskA2 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskB1 = 0 AND SpellFamilyMaskB2 = 0 AND procEx = 3" 1
+    check_rows_where mangos3 pet_levelstats "level = 85 AND ((creature_entry = 510 AND hp = 3946 AND mana = 6400) OR (creature_entry IN (417, 1863) AND mana = 6859))" 3
     check_rows_where mangos3 spell_proc_event "entry IN (56372, 11185)" 0
     check_rows_where mangos3 spell_proc_event "(entry = 11213 AND procEx = 3 AND Cooldown = 15000) OR (entry = 31571 AND SpellFamilyMaskB0 = 34 AND CustomChance = 100) OR (entry = 79683 AND SpellFamilyMaskA0 = 2048) OR (entry = 31569 AND SpellFamilyMaskA0 = 65536)" 4
     check_rows_where mangos3 spell_proc_event "entry IN (47509, 45234) AND SchoolMask = 127 AND SpellFamilyName = 0 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskC0 = 0 AND procFlags = 0 AND procEx = 3" 2
