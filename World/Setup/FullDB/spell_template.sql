@@ -56,6 +56,7 @@ INSERT INTO `spell_template` (`id`, `attr`, `attr_ex`, `attr_ex2`, `attr_ex3`, `
 (58630,8388992,0,5,0,0,101,37,6,22,7,28,4,0,0,0,'Achievement check - Mal\'Ganis'),
 (59046,8388992,0,5,0,0,101,37,6,22,7,28,4,0,0,0,'Achievement check - Tribunal of Ages'),
 (59450,8388992,0,5,0,0,101,37,6,22,7,28,4,0,0,0,'Achievement check - The Four Horsemen'),
+(61988,603979776,197768,4,0,0,101,3,6,25,0,0,4,0,0,0,'Forbearance marker - beside 25771'),
 (62388,0,0,0,0,0,101,21,6,1,0,0,4,0,0,0,'Aura required for Demonic Circle 48020'),
 (64899,8388992,0,5,0,0,101,37,6,22,7,28,4,0,0,0,'Achievement check - Hodir'),
 (64985,8388992,0,5,0,0,101,37,6,22,7,28,4,0,0,0,'Achievement check - Thorim'),

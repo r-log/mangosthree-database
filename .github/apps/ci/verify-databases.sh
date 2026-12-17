@@ -130,6 +130,7 @@ check_rows_where mangos3 hotfix_data "type = 2442913102" 164
 check_rows_where mangos3 spell_template "id IN (37264, 37278, 37365)" 0
 check_rows_where mangos3 spell_template "id IN (110158, 111533) AND attr = 2843738368 AND duration_index = 36 AND effect0 = 6 AND effect0_apply_aura_name = 4 AND effect0_radius_idx = 28" 2
 check_rows_where mangos3 spell_template "id = 37814 AND attr = 256 AND attr_ex = 268435456 AND effect0 = 0 AND effect0_trigger_spell = 0" 1
+check_rows_where mangos3 spell_template "id = 61988 AND attr = 603979776 AND attr_ex = 197768 AND duration_index = 3 AND effect0 = 6 AND effect0_implicit_target_a = 25 AND effect0_apply_aura_name = 4" 1
 if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_bonus_data "ap_bonus <> 0 OR ap_dot_bonus <> 0" 28
     check_rows_where mangos3 spell_bonus_data "entry > 0" 45
@@ -142,6 +143,7 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_proc_event "entry IN (44543, 44546, 44561, 11175) AND procEx IN (3, 524288)" 4
     check_rows_where mangos3 spell_proc_event "entry = 11175 AND SchoolMask = 127 AND SpellFamilyName = 3 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskA1 = 0 AND SpellFamilyMaskA2 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskB1 = 0 AND SpellFamilyMaskB2 = 0 AND procEx = 3" 1
     check_rows_where mangos3 pet_levelstats "level = 85 AND ((creature_entry = 510 AND hp = 3946 AND mana = 6400) OR (creature_entry IN (417, 1863) AND mana = 6859))" 3
+    check_rows_where mangos3 spell_proc_event "(entry = 31801 AND SchoolMask = 127 AND procFlags = 0 AND ppmRate = 0) OR (entry = 20164 AND SchoolMask = 127 AND procFlags = 65812 AND ppmRate = 0)" 2
     check_rows_where mangos3 spell_proc_event "entry IN (56372, 11185)" 0
     check_rows_where mangos3 spell_proc_event "(entry = 11213 AND procEx = 3 AND Cooldown = 15000) OR (entry = 31571 AND SpellFamilyMaskB0 = 34 AND CustomChance = 100) OR (entry = 79683 AND SpellFamilyMaskA0 = 2048) OR (entry = 31569 AND SpellFamilyMaskA0 = 65536)" 4
     check_rows_where mangos3 spell_proc_event "entry IN (47509, 45234) AND SchoolMask = 127 AND SpellFamilyName = 0 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskC0 = 0 AND procFlags = 0 AND procEx = 3" 2
