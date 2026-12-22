@@ -35,6 +35,7 @@ INSERT INTO `spell_template` (`id`, `attr`, `attr_ex`, `attr_ex2`, `attr_ex3`, `
 (23770,612368640,268435592,1,1048576,0,101,527,6,25,0,0,4,0,0,0,'Sayge\'s timer - Darkmoon Faire'),
 (25192,256,0,4,0,0,101,21,76,18,0,0,0,180619,0,0,'Summon Ossirian Crystal'),
 (26133,256,0,0,0,0,101,21,76,18,0,0,0,180795,0,0,'Summon Sandworm Base'),
+(32733,536870912,197768,4,0,0,101,31,6,1,0,0,4,0,0,0,'Holy Power gain limiter - 89023, 89024'),
 (34810,0,0,0,0,0,101,21,28,42,0,8,0,20083,64,0,'Summon Summoned Bloodwarder Mender behind of the caster'),
 (34817,0,0,0,0,0,101,21,28,44,0,8,0,20078,64,0,'Summon Summoned Bloodwarder Reservist right of the caster'),
 (34818,0,0,0,0,0,101,21,28,43,0,8,0,20078,64,0,'Summon Summoned Bloodwarder Reservist left of the caster'),
