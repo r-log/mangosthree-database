@@ -34,7 +34,9 @@ INSERT INTO `spell_proc_item_enchant` (`entry`, `ppmRate`) VALUES
 (20004,6),
 (20005,1.6),
 (44525,3.4),
-(44578,3.4);
+(44578,3.4),
+(53365,2),
+(53386,2);
 /*!40000 ALTER TABLE `spell_proc_item_enchant` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
