@@ -51,7 +51,6 @@ INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`
 (33110,0.318,0,0,0,'Prayer of Mending heal - override 0.318*SP'),
 (33745,0,0,0.0552,0.00369,'Lacerate - AP*0.0552, 5*(m1+AP*0.00369) over 5 ticks; Wowhead 2012-05-03'),
 (45477,0,0,0.2,0,'Icy Touch - AP*0.2; Wowhead 2012-05-11'),
-(45524,0,0,0.08,0,'Chains of Ice - glyph: m3+0.08*AP; Wowhead 2012-05-09'),
 (47632,0,0,0.23,0,'Death Coil damage - m1+0.23*AP; Wowhead 2012-01-28'),
 (47633,0,0,0.805,0,'Death Coil heal - (m1+0.23*AP)*3.5; Wowhead 2012-01-28'),
 (48181,0.6971,0,0,0,'Haunt - override 0.5577*1.25*SP'),

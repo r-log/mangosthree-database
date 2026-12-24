@@ -133,9 +133,13 @@ check_rows_where mangos3 spell_template "id = 37814 AND attr = 256 AND attr_ex =
 check_rows_where mangos3 spell_template "id = 61988 AND attr = 603979776 AND attr_ex = 197768 AND duration_index = 3 AND effect0 = 6 AND effect0_implicit_target_a = 25 AND effect0_apply_aura_name = 4" 1
 check_rows_where mangos3 spell_template "id = 32733 AND attr = 536870912 AND attr_ex = 197768 AND duration_index = 31 AND effect0 = 6 AND effect0_implicit_target_a = 1 AND effect0_apply_aura_name = 4" 1
 if [ $populate = 1 ]; then
-    check_rows_where mangos3 spell_bonus_data "ap_bonus <> 0 OR ap_dot_bonus <> 0" 27
-    check_rows_where mangos3 spell_bonus_data "entry > 0" 43
+    check_rows_where mangos3 spell_bonus_data "ap_bonus <> 0 OR ap_dot_bonus <> 0" 26
+    check_rows_where mangos3 spell_bonus_data "entry > 0" 42
     check_rows_where mangos3 spell_bonus_data "entry IN (879, 2812)" 0
+    check_rows_where mangos3 spell_bonus_data "entry = 45524" 0
+    check_rows_where mangos3 spell_proc_event "entry = 77606 AND SchoolMask = 0 AND SpellFamilyName = 0 AND SpellFamilyMaskA0 = 0 AND SpellFamilyMaskA1 = 0 AND SpellFamilyMaskA2 = 0 AND SpellFamilyMaskB0 = 0 AND SpellFamilyMaskB1 = 0 AND SpellFamilyMaskB2 = 0 AND SpellFamilyMaskC0 = 0 AND SpellFamilyMaskC1 = 0 AND SpellFamilyMaskC2 = 0 AND procFlags = 87312 AND procEx = 524288 AND ppmRate = 0 AND CustomChance = 0 AND Cooldown = 0" 1
+    check_rows_where mangos3 creature_template "Entry = 26125 AND RegenerateStats = 3 AND MinLevel = 85 AND MaxLevel = 85 AND MinMeleeDmg BETWEEN 622.4 AND 622.5 AND MaxMeleeDmg BETWEEN 933.6 AND 933.7" 1
+    check_rows_where mangos3 pet_levelstats "creature_entry = 26125 AND ((level = 85 AND hp = 14921) OR (level = 84 AND hp = 14424) OR (level = 55 AND hp = 2614))" 3
     check_rows_where mangos3 spell_bonus_data "entry = 31707 AND ROUND(direct_bonus, 3) = 0.833 AND dot_bonus = 0" 1
     check_rows_where mangos3 spell_proc_event "entry IN (44445, 11095, 29074, 64343, 79683)" 5
     check_rows_where mangos3 spell_proc_event "entry = 48108" 0
