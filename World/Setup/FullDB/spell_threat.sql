@@ -49,7 +49,7 @@ INSERT INTO `spell_threat` (`entry`, `Threat`, `multiplier`, `ap_bonus`) VALUES
 (33745,182,0.5,0),
 (33878,129,1,0),
 (52212,0,1.9,0),
-(56815,0,1.75,0),
+(56815,0,1.5,0),
 (57755,0,1.5,0);
 /*!40000 ALTER TABLE `spell_threat` ENABLE KEYS */;
 UNLOCK TABLES;
