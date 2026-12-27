@@ -238,6 +238,7 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 pet_levelstats "creature_entry = 1 AND ((level = 10 AND hp = 198) OR (level = 31 AND hp = 1006) OR (level = 85 AND hp = 6141))" 3
     check_rows_where mangos3 spell_proc_event "SpellFamilyName = 9 AND SpellFamilyMaskA0 = 524288 AND procFlags = 0 AND ((entry = 20784 AND procEx = 0 AND CustomChance = 100) OR (entry = 61680 AND procEx = 2) OR (entry = 53514 AND procEx = 0) OR (entry = 53515 AND SpellFamilyMaskA1 = 524288))" 4
     check_rows_where mangos3 spell_proc_event "entry = 34666 AND SpellFamilyName = 0 AND procEx = 2 AND CustomChance = 100" 1
+    check_rows_where mangos3 spell_proc_event "entry IN (53234, 34950)" 0
     check_rows_where mangos3 spell_bonus_data "(entry = 30213 AND ROUND(ap_bonus, 3) = 0.264) OR (entry = 89753 AND ROUND(ap_bonus, 3) = 0.231)" 2
     check_rows_where mangos3 creature_template "Entry = 46157 AND AIName = 'HandOfGuldanAI'" 1
     check_rows_where mangos3 npc_spellclick_spells "npc_entry = 46157" 0
