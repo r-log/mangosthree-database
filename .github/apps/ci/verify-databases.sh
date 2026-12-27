@@ -133,8 +133,8 @@ check_rows_where mangos3 spell_template "id = 37814 AND attr = 256 AND attr_ex =
 check_rows_where mangos3 spell_template "id = 61988 AND attr = 603979776 AND attr_ex = 197768 AND duration_index = 3 AND effect0 = 6 AND effect0_implicit_target_a = 25 AND effect0_apply_aura_name = 4" 1
 check_rows_where mangos3 spell_template "id = 32733 AND attr = 536870912 AND attr_ex = 197768 AND duration_index = 31 AND effect0 = 6 AND effect0_implicit_target_a = 1 AND effect0_apply_aura_name = 4" 1
 if [ $populate = 1 ]; then
-    check_rows_where mangos3 spell_bonus_data "ap_bonus <> 0 OR ap_dot_bonus <> 0" 28
-    check_rows_where mangos3 spell_bonus_data "entry > 0" 44
+    check_rows_where mangos3 spell_bonus_data "ap_bonus <> 0 OR ap_dot_bonus <> 0" 30
+    check_rows_where mangos3 spell_bonus_data "entry > 0" 46
     check_rows_where mangos3 spell_bonus_data "entry = 53351 AND direct_bonus = 0 AND ROUND(ap_bonus, 2) = 0.45 AND ap_dot_bonus = 0" 1
     check_rows_where mangos3 spell_proc_event "SpellFamilyName = 9 AND procFlags = 0 AND procEx = 0 AND ((entry = 99057 AND SpellFamilyMaskB0 = 1 AND SpellFamilyMaskC0 = 4194304) OR (entry = 99059 AND SpellFamilyMaskA0 = 1) OR (entry = 105921 AND SpellFamilyMaskA0 = 2048))" 3
     check_rows_where mangos3 spell_bonus_data "entry = 9007 AND direct_bonus = 0 AND dot_bonus = 0 AND ap_bonus = 0 AND ROUND(ap_dot_bonus, 3) = 0.03" 1
@@ -238,6 +238,9 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 pet_levelstats "creature_entry = 1 AND ((level = 10 AND hp = 198) OR (level = 31 AND hp = 1006) OR (level = 85 AND hp = 6141))" 3
     check_rows_where mangos3 spell_proc_event "SpellFamilyName = 9 AND SpellFamilyMaskA0 = 524288 AND procFlags = 0 AND ((entry = 20784 AND procEx = 0 AND CustomChance = 100) OR (entry = 61680 AND procEx = 2) OR (entry = 53514 AND procEx = 0) OR (entry = 53515 AND SpellFamilyMaskA1 = 524288))" 4
     check_rows_where mangos3 spell_proc_event "entry = 34666 AND SpellFamilyName = 0 AND procEx = 2 AND CustomChance = 100" 1
+    check_rows_where mangos3 spell_proc_event "SpellFamilyName = 9 AND ((entry = 56342 AND SpellFamilyMaskA0 = 24 AND procFlags = 2097152 AND procEx = 524291 AND CustomChance = 0) OR (entry = 56333 AND SpellFamilyMaskA0 = 4 AND SpellFamilyMaskB0 = 134217728 AND SpellFamilyMaskC0 = 131072 AND procFlags = 262144 AND CustomChance = 100))" 2
+    check_rows_where mangos3 spell_proc_event "procEx = 524288 AND ((entry = 34497 AND SpellFamilyMaskA0 = 2048 AND SpellFamilyMaskB0 = 2281701376) OR (entry = 19184 AND SpellFamilyMaskA0 = 16 AND SpellFamilyMaskB0 = 8192))" 2
+    check_rows_where mangos3 spell_bonus_data "entry IN (88453, 88466) AND ROUND(ap_dot_bonus, 2) = 0.08" 2
     check_rows_where mangos3 spell_proc_event "entry IN (53234, 34950)" 0
     check_rows_where mangos3 spell_bonus_data "(entry = 30213 AND ROUND(ap_bonus, 3) = 0.264) OR (entry = 89753 AND ROUND(ap_bonus, 3) = 0.231)" 2
     check_rows_where mangos3 creature_template "Entry = 46157 AND AIName = 'HandOfGuldanAI'" 1
