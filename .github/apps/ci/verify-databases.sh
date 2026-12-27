@@ -133,8 +133,8 @@ check_rows_where mangos3 spell_template "id = 37814 AND attr = 256 AND attr_ex =
 check_rows_where mangos3 spell_template "id = 61988 AND attr = 603979776 AND attr_ex = 197768 AND duration_index = 3 AND effect0 = 6 AND effect0_implicit_target_a = 25 AND effect0_apply_aura_name = 4" 1
 check_rows_where mangos3 spell_template "id = 32733 AND attr = 536870912 AND attr_ex = 197768 AND duration_index = 31 AND effect0 = 6 AND effect0_implicit_target_a = 1 AND effect0_apply_aura_name = 4" 1
 if [ $populate = 1 ]; then
-    check_rows_where mangos3 spell_bonus_data "ap_bonus <> 0 OR ap_dot_bonus <> 0" 30
-    check_rows_where mangos3 spell_bonus_data "entry > 0" 46
+    check_rows_where mangos3 spell_bonus_data "ap_bonus <> 0 OR ap_dot_bonus <> 0" 31
+    check_rows_where mangos3 spell_bonus_data "entry > 0" 47
     check_rows_where mangos3 spell_bonus_data "entry = 53351 AND direct_bonus = 0 AND ROUND(ap_bonus, 2) = 0.45 AND ap_dot_bonus = 0" 1
     check_rows_where mangos3 spell_proc_event "SpellFamilyName = 9 AND procFlags = 0 AND procEx = 0 AND ((entry = 99057 AND SpellFamilyMaskB0 = 1 AND SpellFamilyMaskC0 = 4194304) OR (entry = 99059 AND SpellFamilyMaskA0 = 1) OR (entry = 105921 AND SpellFamilyMaskA0 = 2048))" 3
     check_rows_where mangos3 spell_bonus_data "entry = 9007 AND direct_bonus = 0 AND dot_bonus = 0 AND ap_bonus = 0 AND ROUND(ap_dot_bonus, 3) = 0.03" 1
@@ -244,6 +244,8 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_proc_event "SpellFamilyName = 8 AND ((entry = 14171 AND SpellFamilyMaskA0 = 131072 AND procFlags = 16 AND CustomChance = 100) OR (entry = 14179 AND SpellFamilyMaskA0 = 4063232 AND SpellFamilyMaskB0 = 134217737 AND procFlags = 16656 AND CustomChance = 100) OR (entry = 51632 AND SpellFamilyMaskA0 = 1792 AND procFlags = 0))" 3
     check_rows_where mangos3 spell_proc_event "entry = 51698 AND procEx = 2 AND Cooldown = 0" 1
     check_rows_where mangos3 spell_proc_event "entry IN (14172, 58422, 58423, 91023, 51700, 51701)" 0
+    check_rows_where mangos3 spell_proc_event "SpellFamilyName = 8 AND ((entry = 14156 AND SpellFamilyMaskA0 = 3801088 AND SpellFamilyMaskB0 = 8 AND procEx = 0) OR (entry = 14186 AND SpellFamilyMaskA0 = 33554958 AND SpellFamilyMaskB0 = 268435462 AND procEx = 2))" 2
+    check_rows_where mangos3 spell_bonus_data "entry = 79136 AND direct_bonus = 0 AND ROUND(ap_bonus, 3) = 0.176 AND ap_dot_bonus = 0" 1
     check_rows_where mangos3 spell_proc_event "(entry = 53256 AND SpellFamilyName = 9 AND SpellFamilyMaskA0 = 2048 AND SpellFamilyMaskB0 = 0 AND procEx = 0) OR (entry = 53397 AND SchoolMask = 0 AND SpellFamilyMaskA0 = 524288 AND procEx = 2) OR (entry = 82898 AND SchoolMask = 127 AND SpellFamilyName = 0 AND procEx = 16387 AND Cooldown = 2000)" 3
     check_rows_where mangos3 spell_proc_event "entry IN (19572, 57870)" 0
     check_rows_where mangos3 spell_pet_auras "spell = 57870 AND effectId = 0 AND pet = 0 AND aura = 57894" 1
