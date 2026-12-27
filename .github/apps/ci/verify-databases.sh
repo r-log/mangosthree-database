@@ -246,6 +246,7 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_proc_event "entry IN (14172, 58422, 58423, 91023, 51700, 51701)" 0
     check_rows_where mangos3 spell_proc_event "SpellFamilyName = 8 AND ((entry = 14156 AND SpellFamilyMaskA0 = 3801088 AND SpellFamilyMaskB0 = 8 AND procEx = 0) OR (entry = 14186 AND SpellFamilyMaskA0 = 33554958 AND SpellFamilyMaskB0 = 268435462 AND procEx = 2))" 2
     check_rows_where mangos3 spell_bonus_data "entry = 79136 AND direct_bonus = 0 AND ROUND(ap_bonus, 3) = 0.176 AND ap_dot_bonus = 0" 1
+    check_rows_where mangos3 spell_proc_event "entry IN (31124, 31126)" 0
     check_rows_where mangos3 spell_proc_event "(entry = 53256 AND SpellFamilyName = 9 AND SpellFamilyMaskA0 = 2048 AND SpellFamilyMaskB0 = 0 AND procEx = 0) OR (entry = 53397 AND SchoolMask = 0 AND SpellFamilyMaskA0 = 524288 AND procEx = 2) OR (entry = 82898 AND SchoolMask = 127 AND SpellFamilyName = 0 AND procEx = 16387 AND Cooldown = 2000)" 3
     check_rows_where mangos3 spell_proc_event "entry IN (19572, 57870)" 0
     check_rows_where mangos3 spell_pet_auras "spell = 57870 AND effectId = 0 AND pet = 0 AND aura = 57894" 1
