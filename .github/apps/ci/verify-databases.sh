@@ -268,6 +268,9 @@ if [ $populate = 1 ]; then
     check_rows_where mangos3 spell_proc_event "(entry = 85113 AND SpellFamilyMaskA0 = 32 AND SpellFamilyMaskB0 = 8388608 AND CustomChance = 100) OR (entry = 85466 AND SchoolMask = 127 AND SpellFamilyName = 0)" 2
     check_rows_where mangos3 spell_proc_event "entry IN (17941, 34936) AND procFlags = 65536 AND procEx = 524288 AND CustomChance = 100" 2
     check_rows_where mangos3 creature_template "Entry = 33248 AND UnitFlags2 = 34" 1
+    check_rows_where mangos3 creature_template "Entry = 50675 AND Expansion = 3 AND DamageMultiplier BETWEEN 0.59 AND 0.61" 1
+    check_rows_where mangos3 creature_template "Entry IN (19833, 19921) AND Expansion = 3" 2
+    check_rows_where mangos3 spell_proc_event "entry = 47516 AND SpellFamilyName = 6 AND SpellFamilyMaskA0 = 7168 AND SpellFamilyMaskB0 = 65536 AND SpellFamilyMaskC0 = 0" 1
     check_rows_where mangos3 creature_template_spells "(entry = 47069 AND spell1 = 87717) OR (entry = 3527 AND spell2 = 8185) OR (entry = 3579 AND spell2 = 55328) OR (entry = 5925 AND spell2 = 89523)" 4
     check_rows_where mangos3 creature_template_spells "entry = 15430" 0
     check_rows_where mangos3 creature_template_spells "(entry IN (2523, 5929, 5950) AND spell2 = 77747) OR (entry = 15439 AND spell1 = 0 AND spell2 = 77747) OR (entry = 2630 AND spell1 = 6474 AND spell2 = 64695)" 5
