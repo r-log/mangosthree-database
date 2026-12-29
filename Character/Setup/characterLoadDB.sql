@@ -782,6 +782,26 @@ CREATE TABLE `character_tutorial` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `character_void_storage`
+--
+
+DROP TABLE IF EXISTS `character_void_storage`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `character_void_storage` (
+  `itemId` bigint(20) unsigned NOT NULL COMMENT 'The storage''s own id of the item',
+  `playerGuid` int(11) unsigned NOT NULL COMMENT 'Character guid',
+  `itemEntry` int(11) unsigned NOT NULL,
+  `slot` tinyint(3) unsigned NOT NULL COMMENT '0 to 79',
+  `creatorGuid` bigint(20) unsigned NOT NULL DEFAULT '0' COMMENT 'Full guid of the item''s creator',
+  `randomProperty` int(11) NOT NULL DEFAULT '0' COMMENT 'A random property id, a suffix''s negated',
+  `suffixFactor` int(11) unsigned NOT NULL DEFAULT '0',
+  PRIMARY KEY (`itemId`),
+  KEY `playerGuid` (`playerGuid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Void storage';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `character_whispers`
 --
 
