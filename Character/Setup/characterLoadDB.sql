@@ -452,6 +452,25 @@ CREATE TABLE `character_instance` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `character_item_refund`
+--
+
+DROP TABLE IF EXISTS `character_item_refund`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `character_item_refund` (
+  `itemGuid` int(11) unsigned NOT NULL COMMENT 'Item guid',
+  `playerGuid` int(11) unsigned NOT NULL COMMENT 'The buyer''s character guid',
+  `itemEntry` int(11) unsigned NOT NULL,
+  `playedTime` int(11) unsigned NOT NULL COMMENT 'The buyer''s total played time at the purchase',
+  `paidMoney` bigint(20) unsigned NOT NULL DEFAULT '0',
+  `paidExtendedCost` int(11) unsigned NOT NULL COMMENT 'ItemExtendedCost.db2 entry',
+  PRIMARY KEY (`itemGuid`),
+  KEY `playerGuid` (`playerGuid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Item refunds';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `character_inventory`
 --
 
