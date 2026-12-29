@@ -285,6 +285,9 @@ CREATE TABLE `character_aura` (
   `maxduration` int(11) NOT NULL DEFAULT 0 COMMENT 'The maximum duration of the aura.',
   `remaintime` int(11) NOT NULL DEFAULT 0 COMMENT 'The time remaining in seconds on the aura. -1 means that the aura is indefinite.',
   `effIndexMask` int(11) unsigned NOT NULL DEFAULT 0 COMMENT 'The effect index of the spell from which the aura came from.',
+  `amountbeforebonus0` int(11) NOT NULL DEFAULT -1 COMMENT 'Damage over time of effect 0 before its bonuses, -1 when none.',
+  `amountbeforebonus1` int(11) NOT NULL DEFAULT -1 COMMENT 'Damage over time of effect 1 before its bonuses, -1 when none.',
+  `amountbeforebonus2` int(11) NOT NULL DEFAULT -1 COMMENT 'Damage over time of effect 2 before its bonuses, -1 when none.',
   PRIMARY KEY (`guid`,`caster_guid`,`item_guid`,`spell`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Player System';
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -1358,6 +1361,9 @@ CREATE TABLE `pet_aura` (
   `maxduration` int(11) NOT NULL DEFAULT 0 COMMENT 'The maximum duration of the aura.',
   `remaintime` int(11) NOT NULL DEFAULT 0 COMMENT 'The time remaining in seconds on the aura. -1 means that the aura is indefinite.',
   `effIndexMask` int(11) unsigned NOT NULL DEFAULT 0 COMMENT 'The effect index of the spell from which the aura came from.',
+  `amountbeforebonus0` int(11) NOT NULL DEFAULT -1 COMMENT 'Damage over time of effect 0 before its bonuses, -1 when none.',
+  `amountbeforebonus1` int(11) NOT NULL DEFAULT -1 COMMENT 'Damage over time of effect 1 before its bonuses, -1 when none.',
+  `amountbeforebonus2` int(11) NOT NULL DEFAULT -1 COMMENT 'Damage over time of effect 2 before its bonuses, -1 when none.',
   PRIMARY KEY (`guid`,`caster_guid`,`item_guid`,`spell`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Pet System';
 /*!40101 SET character_set_client = @saved_cs_client */;
