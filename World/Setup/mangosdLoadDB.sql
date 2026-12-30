@@ -2698,6 +2698,22 @@ CREATE TABLE `prospecting_loot_template` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `quest_daily_rotation`
+--
+
+DROP TABLE IF EXISTS `quest_daily_rotation`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `quest_daily_rotation` (
+  `quest` mediumint(8) unsigned NOT NULL COMMENT 'Daily quest (See quest_template.entry).',
+  `rotation` smallint(5) unsigned NOT NULL COMMENT 'Of each rotation one choice is offered a day.',
+  `choice` tinyint(3) unsigned NOT NULL COMMENT 'Choice within the rotation; quests sharing it are offered together.',
+  `comment` varchar(255) NOT NULL DEFAULT '' COMMENT 'Giver and quest.',
+  PRIMARY KEY (`quest`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `quest_phase_maps`
 --
 
