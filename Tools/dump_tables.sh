@@ -345,6 +345,7 @@ script_texts \
 script_waypoint \
 skill_discovery_template \
 skill_extra_item_template \
+skill_perfect_item_template \
 skill_fishing_base_level \
 skinning_loot_template \
 spell_area \

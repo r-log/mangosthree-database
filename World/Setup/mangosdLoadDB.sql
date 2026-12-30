@@ -3151,6 +3151,21 @@ CREATE TABLE `skill_fishing_base_level` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `skill_perfect_item_template`
+--
+
+DROP TABLE IF EXISTS `skill_perfect_item_template`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `skill_perfect_item_template` (
+  `spellId` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Gem cut spell.',
+  `perfectItemType` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Perfect gem it may make instead (item entry).',
+  `perfectCreateChance` float NOT NULL DEFAULT 0 COMMENT 'Chance in percent.',
+  PRIMARY KEY (`spellId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `skinning_loot_template`
 --
 
