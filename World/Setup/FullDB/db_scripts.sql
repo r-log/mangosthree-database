@@ -5845,7 +5845,12 @@ INSERT INTO `db_scripts` (`script_guid`, `script_type`, `id`, `delay`, `command`
 (5862,1,14138,3,1,482,0,0,0,0,0,0,0,0,0,0,0,0,'Foreman Dampwick on quest complete - knockdown'),
 (5863,1,14138,4,0,0,0,0,0,0,2000005305,0,0,0,0,0,0,0,'Foreman Dampwick on quest complete - 2'),
 (5864,1,14138,8,0,0,0,0,0,0,2000005306,0,0,0,0,0,0,0,'Foreman Dampwick on quest complete - 3'),
-(5865,0,25473,0,0,0,0,0,0,0,2000005307,0,0,0,0,0,0,0,'Foreman Dampwick say on quest accept');
+(5865,0,25473,0,0,0,0,0,0,0,2000005307,0,0,0,0,0,0,0,'Foreman Dampwick say on quest accept'),
+(5866,2,57802,0,15,74024,0,0,0,6,0,0,0,0,0,0,0,0,'Fizzle Darkclaw - the player removes his hand'),
+(5867,1,25189,0,8,39331,0,0,0,0,0,0,0,0,0,0,0,0,'Watershed Patrol - Grandmatron Tekla helped'),
+(5868,1,25192,0,8,39332,0,0,0,0,0,0,0,0,0,0,0,0,'Watershed Patrol - Raggaran helped'),
+(5869,1,25193,0,8,39333,0,0,0,0,0,0,0,0,0,0,0,0,'Watershed Patrol - Misha helped'),
+(5870,1,25195,0,8,39334,0,0,0,0,0,0,0,0,0,0,0,0,'Watershed Patrol - Zen\'Taji helped');
 /*!40000 ALTER TABLE `db_scripts` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

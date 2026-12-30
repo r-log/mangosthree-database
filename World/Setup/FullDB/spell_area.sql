@@ -27,6 +27,7 @@ TRUNCATE TABLE `spell_area`;
 LOCK TABLES `spell_area` WRITE;
 /*!40000 ALTER TABLE `spell_area` DISABLE KEYS */;
 INSERT INTO `spell_area` (`spell`, `area`, `quest_start`, `quest_start_active`, `quest_end`, `condition_id`, `aura_spell`, `racemask`, `gender`, `autocast`) VALUES 
+(49416,4863,24626,1,24626,0,0,0,2,1),
 (54056,4306,12536,1,12536,0,0,0,2,1),
 (53405,4298,12779,0,0,0,0,0,2,1),
 (51915,4298,0,0,0,0,0,0,2,1),
@@ -142,6 +143,8 @@ INSERT INTO `spell_area` (`spell`, `area`, `quest_start`, `quest_start_active`, 
 (55012,4430,12886,1,12886,0,0,0,2,1),
 (55857,4439,0,0,12956,0,0,0,2,1),
 (55857,4495,0,0,12956,0,0,0,2,1),
+(60922,4866,24626,0,25035,0,0,0,2,1),
+(65018,4866,24626,0,0,0,0,0,2,1),
 (72914,4455,12921,1,12956,0,0,0,2,1),
 (72914,4438,12921,1,12956,0,0,0,2,1),
 (72914,4437,12921,1,12956,0,0,0,2,1),

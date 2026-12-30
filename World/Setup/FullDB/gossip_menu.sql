@@ -7712,7 +7712,8 @@ INSERT INTO `gossip_menu` (`entry`, `text_id`, `script_id`, `condition_id`) VALU
 (12882,14848,0,0),
 (13014,10650,0,0),
 (13045,18320,0,0),
-(13111,18429,0,0);
+(13111,18429,0,0),
+(57802,15662,0,0);
 /*!40000 ALTER TABLE `gossip_menu` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

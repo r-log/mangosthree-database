@@ -2418,7 +2418,11 @@ INSERT INTO `conditions` (`condition_entry`, `type`, `value1`, `value2`, `commen
 (57804,9,14469,0,'spellclick_spells Quest check'),
 (57805,16,49599,12,'Quest Item ammount check.'),
 (57806,-1,57804,57805,'q 14469 and Item. 49599'),
-(57807,8,25473,0,'Kaja\'Cola gameobject loot requires quest 25473 rewarded');
+(57807,8,25473,0,'Kaja\'Cola gameobject loot requires quest 25473 rewarded'),
+(57830,9,24814,1,'quest 24814 An Ancient Enemy taken, unfinished'),
+(57831,9,24814,2,'quest 24814 An Ancient Enemy complete'),
+(57840,9,25035,0,'Echo Isles - Breaking the Line taken'),
+(57850,9,25260,1,'Fizzled incomplete');
 /*!40000 ALTER TABLE `conditions` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
