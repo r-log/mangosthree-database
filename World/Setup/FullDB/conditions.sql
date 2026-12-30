@@ -2422,7 +2422,8 @@ INSERT INTO `conditions` (`condition_entry`, `type`, `value1`, `value2`, `commen
 (57830,9,24814,1,'quest 24814 An Ancient Enemy taken, unfinished'),
 (57831,9,24814,2,'quest 24814 An Ancient Enemy complete'),
 (57840,9,25035,0,'Echo Isles - Breaking the Line taken'),
-(57850,9,25260,1,'Fizzled incomplete');
+(57850,9,25260,1,'Fizzled incomplete'),
+(57851,28,55999,42178,NULL);
 /*!40000 ALTER TABLE `conditions` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
