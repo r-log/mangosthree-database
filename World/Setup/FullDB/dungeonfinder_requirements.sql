@@ -27,8 +27,10 @@ TRUNCATE TABLE `dungeonfinder_requirements`;
 LOCK TABLES `dungeonfinder_requirements` WRITE;
 /*!40000 ALTER TABLE `dungeonfinder_requirements` DISABLE KEYS */;
 INSERT INTO `dungeonfinder_requirements` (`mapId`, `difficulty`, `min_item_level`, `item`, `item_2`, `alliance_quest`, `horde_quest`, `achievement`, `quest_incomplete_text`, `comment`) VALUES 
-(269,0,0,0,0,10285,10285,0,'You must complete the quest \"Return to Andormu\" before entering the Black Morass.','Caverns Of Time,Black Morass (Entrance)'),
-(269,1,0,0,0,10285,10285,0,'You must complete the quest \"Return to Andormu\" and be level 70 before entering the Heroic difficulty of the Black Morass.','Caverns Of Time,Black Morass (Entrance)'),
+(33,1,329,0,0,0,0,0,NULL,'Shadowfang Keep (heroic)'),
+(36,1,329,0,0,0,0,0,NULL,'Deadmines (heroic)'),
+(269,0,0,0,0,10285,10285,0,'You must complete the quest "Return to Andormu" before entering the Black Morass.','Caverns Of Time,Black Morass (Entrance)'),
+(269,1,0,0,0,10285,10285,0,'You must complete the quest "Return to Andormu" and be level 70 before entering the Heroic difficulty of the Black Morass.','Caverns Of Time,Black Morass (Entrance)'),
 (540,1,0,0,0,0,0,0,NULL,'The Shattered Halls (Entrance)'),
 (542,1,0,0,0,0,0,0,NULL,'The Blood Furnace (Entrance)'),
 (543,1,0,0,0,0,0,0,NULL,'Hellfire Ramparts (Entrance)'),
@@ -43,6 +45,7 @@ INSERT INTO `dungeonfinder_requirements` (`mapId`, `difficulty`, `min_item_level
 (557,1,0,0,0,0,0,0,NULL,'Mana Tombs (Entrance)'),
 (558,1,0,0,0,0,0,0,NULL,'Auchenai Crypts (Entrance)'),
 (560,1,0,0,0,0,0,0,NULL,'Caverns Of Time,Old Hillsbrad Foothills (Entrance)'),
+(568,1,346,0,0,0,0,0,NULL,'Zul\'Aman (heroic)'),
 (574,1,180,0,0,0,0,0,NULL,'Utgarde Keep (entrance)'),
 (575,1,180,0,0,0,0,0,NULL,'Utgarde Pinnacle (entrance)'),
 (576,1,180,0,0,0,0,0,NULL,'The Nexus (entrance)'),
@@ -60,13 +63,24 @@ INSERT INTO `dungeonfinder_requirements` (`mapId`, `difficulty`, `min_item_level
 (631,3,0,0,0,0,0,4597,NULL,'IceCrown Citadel (Entrance)'),
 (632,0,200,0,0,0,0,0,NULL,'Forge of Souls (Entrance)'),
 (632,1,200,0,0,0,0,0,NULL,'Forge of Souls (Entrance)'),
+(643,1,329,0,0,0,0,0,NULL,'Throne of the Tides (heroic)'),
+(644,1,329,0,0,0,0,0,NULL,'Halls of Origination (heroic)'),
+(645,1,329,0,0,0,0,0,NULL,'Blackrock Caverns (heroic)'),
 (649,3,0,0,0,0,0,0,NULL,'Trial of the Crusader'),
 (650,0,200,0,0,0,0,0,NULL,'Trial of the Champion'),
 (650,1,200,0,0,0,0,0,NULL,'Trial of the Champion'),
+(657,1,329,0,0,0,0,0,NULL,'The Vortex Pinnacle (heroic)'),
 (658,0,200,0,0,24499,24511,0,NULL,'Pit of Saron (Entrance)'),
 (658,1,200,0,0,24499,24511,0,NULL,'Pit of Saron (Entrance)'),
 (668,0,219,0,0,24710,24712,0,NULL,'Halls of Reflection (Entrance)'),
-(668,1,219,0,0,24710,24712,0,NULL,'Halls of Reflection (Entrance)');
+(668,1,219,0,0,24710,24712,0,NULL,'Halls of Reflection (Entrance)'),
+(670,1,329,0,0,0,0,0,NULL,'Grim Batol (heroic)'),
+(725,1,329,0,0,0,0,0,NULL,'The Stonecore (heroic)'),
+(755,1,329,0,0,0,0,0,NULL,'Lost City of the Tol\'vir (heroic)'),
+(859,1,346,0,0,0,0,0,NULL,'Zul\'Gurub (heroic)'),
+(938,1,353,0,0,0,0,0,NULL,'End Time (heroic)'),
+(939,1,353,0,0,0,0,0,NULL,'Well of Eternity (heroic)'),
+(940,1,353,0,0,0,0,0,NULL,'Hour of Twilight (heroic)');
 /*!40000 ALTER TABLE `dungeonfinder_requirements` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

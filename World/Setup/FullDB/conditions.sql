@@ -2393,12 +2393,9 @@ INSERT INTO `conditions` (`condition_entry`, `type`, `value1`, `value2`, `commen
 (5002,12,75,0,NULL),
 (6000,24,71634,1,NULL),
 (6001,8,11892,0,'Arch Druid Lathorius - Gossip'),
-(6002,8,4512,0,'Show gossip text 3099 if quest, A Little Slime Goes a Long Way (Part 1),
-\n is rewarded'),
-(6003,8,4513,0,'Show gossip text 3098 if quest, A Little Slime Goes a Long Way (Part 2),
-\n is rewarded'),
-(6004,-3,6003,0,'Only show if quest, A Little Slime Goes a Long Way (Part 2),
-\n is NOT rewarded'),
+(6002,8,4512,0,'Show gossip text 3099 if quest, A Little Slime Goes a Long Way (Part 1),\n\n is rewarded'),
+(6003,8,4513,0,'Show gossip text 3098 if quest, A Little Slime Goes a Long Way (Part 2),\n\n is rewarded'),
+(6004,-3,6003,0,'Only show if quest, A Little Slime Goes a Long Way (Part 2),\n\n is NOT rewarded'),
 (6005,-1,6002,6004,'Condition Check for A Little Slime Goes a Long Way gossip'),
 (6006,9,24960,0,'Gossip Option check for q.24960'),
 (6007,8,8325,0,'NPC text display - check q.8325 completed'),
@@ -2420,7 +2417,8 @@ INSERT INTO `conditions` (`condition_entry`, `type`, `value1`, `value2`, `commen
 (57803,-1,57801,57802,'Q.29802 and item 74256 check'),
 (57804,9,14469,0,'spellclick_spells Quest check'),
 (57805,16,49599,12,'Quest Item ammount check.'),
-(57806,-1,57804,57805,'q 14469 and Item. 49599');
+(57806,-1,57804,57805,'q 14469 and Item. 49599'),
+(57807,8,25473,0,'Kaja\'Cola gameobject loot requires quest 25473 rewarded');
 /*!40000 ALTER TABLE `conditions` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

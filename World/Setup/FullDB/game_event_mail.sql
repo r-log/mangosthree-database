@@ -27,9 +27,6 @@ TRUNCATE TABLE `game_event_mail`;
 LOCK TABLES `game_event_mail` WRITE;
 /*!40000 ALTER TABLE `game_event_mail` DISABLE KEYS */;
 INSERT INTO `game_event_mail` (`event`, `raceMask`, `quest`, `mailTemplateId`, `senderEntry`) VALUES 
-(10,1791,0,268,34365),
-(46,1101,0,288,7937),
-(47,690,0,289,40184),
 (50,690,12420,197,27487),
 (50,690,12421,212,27487),
 (50,1101,12420,197,27487),

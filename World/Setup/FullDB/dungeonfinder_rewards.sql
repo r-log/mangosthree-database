@@ -92,7 +92,12 @@ INSERT INTO `dungeonfinder_rewards` (`id`, `level`, `base_xp_reward`, `base_mone
 (63,77,16550,74000),
 (64,78,16550,74000),
 (65,79,16550,74000),
-(66,80,0,99300);
+(66,80,16550,74000),
+(67,81,16550,74000),
+(68,82,16550,74000),
+(69,83,52050,94000),
+(70,84,52050,94000),
+(71,85,0,124025);
 /*!40000 ALTER TABLE `dungeonfinder_rewards` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

@@ -110,7 +110,7 @@ CREATE TABLE `areatrigger_teleport` (
   `heroic_key2` mediumint(8) unsigned NOT NULL DEFAULT 0,
   `required_quest_done` int(11) unsigned NOT NULL DEFAULT 0 COMMENT 'Requires quest (See quest_template.entry).',
   `required_quest_done_heroic` int(11) unsigned NOT NULL DEFAULT 0,
-  `target_map` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'The destination map id. (See map.dbc)',
+  `target_map` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The destination map id. (See map.dbc)',
   `target_position_x` float NOT NULL DEFAULT 0 COMMENT 'The x location of the player at the destination.',
   `target_position_y` float NOT NULL DEFAULT 0 COMMENT 'The y location of the player at the destination.',
   `target_position_z` float NOT NULL DEFAULT 0 COMMENT 'The z location of the player at the destination.',
@@ -145,7 +145,7 @@ DROP TABLE IF EXISTS `battleground_events`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `battleground_events` (
-  `map` smallint(5) NOT NULL COMMENT 'The map id of the location of the event (See map.dbc).',
+  `map` int(10) unsigned NOT NULL COMMENT 'The map id of the location of the event (See map.dbc).',
   `event1` tinyint(3) unsigned NOT NULL COMMENT 'The identifier for the event node in the battleground.',
   `event2` tinyint(3) unsigned NOT NULL COMMENT 'The state of the event node.',
   `description` varchar(255) NOT NULL COMMENT 'Description of the event.',
@@ -168,6 +168,7 @@ CREATE TABLE `battleground_template` (
   `AllianceStartO` float NOT NULL COMMENT 'The orientation of the alliance players upon teleport.',
   `HordeStartLoc` mediumint(8) unsigned NOT NULL COMMENT 'The location where the horde players get teleported to in the battleground.',
   `HordeStartO` float NOT NULL COMMENT 'The orientation of the horde players upon teleport into the battleground.',
+  `StartMaxDist` float NOT NULL DEFAULT 0,
   `Comment` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;
@@ -232,7 +233,7 @@ DROP TABLE IF EXISTS `creature`;
 CREATE TABLE `creature` (
   `guid` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'A unique identifier given to each creature to distinguish creatures.',
   `id` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'The id of the template that is used when instantiating this creature.',
-  `map` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'The map id of the location of the creature (See map.dbc).',
+  `map` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The map id of the location of the creature (See map.dbc).',
   `spawnMask` tinyint(3) unsigned NOT NULL DEFAULT 1,
   `phaseMask` int(11) unsigned NOT NULL DEFAULT 1,
   `modelid` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'The model id of the the creature. ',
@@ -251,7 +252,7 @@ CREATE TABLE `creature` (
   PRIMARY KEY (`guid`),
   KEY `idx_map` (`map`),
   KEY `idx_id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=400050 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Creature System';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Creature System';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -413,12 +414,12 @@ DROP TABLE IF EXISTS `creature_linking_template`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `creature_linking_template` (
   `entry` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'creature_template.entry of the slave mob that is linked.',
-  `map` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'A map identifier',
+  `map` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'A map identifier',
   `master_entry` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'master entry to trigger events',
   `flag` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'This flag determines how a linked creature will act.',
   `search_range` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'IF given != 0 only mobs with spawn-dist <= search_range around the master_entry ',
   PRIMARY KEY (`entry`,`map`)
-) ENGINE=MyISAM AUTO_INCREMENT=40688 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Creature Linking System';
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Creature Linking System';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -564,6 +565,7 @@ DROP TABLE IF EXISTS `creature_template`;
 CREATE TABLE `creature_template` (
   `Entry` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'This is the Primary NPC Entry Number and is Also the Dungeon Normal Mode / Raid ',
   `Name` char(100) NOT NULL DEFAULT '' COMMENT 'The creature''s name that will be displayed.',
+  `FemaleName` char(100) DEFAULT NULL COMMENT 'The name the client shows for a female creature.',
   `SubName` char(100) DEFAULT NULL COMMENT 'An optional tag, which will be shown below the creature''s name.',
   `IconName` char(100) DEFAULT NULL,
   `MinLevel` tinyint(3) unsigned NOT NULL DEFAULT 1 COMMENT 'The minimum level of the creature when it is spawned in-game.',
@@ -589,11 +591,13 @@ CREATE TABLE `creature_template` (
   `DynamicFlags` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Dynamic flags are used to control the visual appearance of a creature template.',
   `ExtraFlags` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The extra flags allow to modify special behaviour for a creature_template. ',
   `CreatureTypeFlags` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Type flags seem to control what actions a player can perform.',
+  `CreatureTypeFlags2` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The second word of the type flags the client reads.',
   `SpeedWalk` float NOT NULL DEFAULT 1 COMMENT 'Controls how fast the creature can move in walking mode.',
   `SpeedRun` float NOT NULL DEFAULT 1.14286 COMMENT 'Controls how fast the creature can move in running mode.',
   `UnitClass` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'A creature''s class. The following table describes the available classes.',
   `Rank` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The border of a creature portrait.',
   `Expansion` tinyint(3) NOT NULL DEFAULT -1,
+  `RequiredExpansion` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The expansion the client reads with the creature.',
   `HealthMultiplier` float NOT NULL DEFAULT 1 COMMENT 'Modifies the creature template''s health by this factor.',
   `PowerMultiplier` float NOT NULL DEFAULT 1 COMMENT 'The affects the creature''s power.',
   `DamageMultiplier` float NOT NULL DEFAULT 1 COMMENT 'This affects the amount of damage a creature can do.',
@@ -1062,10 +1066,10 @@ CREATE TABLE `game_tele` (
   `position_y` float NOT NULL DEFAULT 0 COMMENT 'The y location of the teleport location.',
   `position_z` float NOT NULL DEFAULT 0 COMMENT 'The z location of the teleport location.',
   `orientation` float NOT NULL DEFAULT 0 COMMENT 'The orientation of the player when teleported to the teleport location.',
-  `map` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'The map id of the teleport location (See map.dbc).',
+  `map` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The map id of the teleport location (See map.dbc).',
   `name` varchar(100) NOT NULL DEFAULT '' COMMENT 'The name of the teleport location.',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1719 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Tele Command';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Tele Command';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1103,7 +1107,7 @@ DROP TABLE IF EXISTS `gameobject`;
 CREATE TABLE `gameobject` (
   `guid` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'The unique identifier of the game object spawn.',
   `id` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'GameObject ID (See gameobject_template.entry).',
-  `map` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'The map id that the game object is located on (See map.dbc).',
+  `map` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The map id that the game object is located on (See map.dbc).',
   `spawnMask` tinyint(3) unsigned NOT NULL DEFAULT 1,
   `phaseMask` smallint(5) unsigned NOT NULL DEFAULT 1,
   `position_x` float NOT NULL DEFAULT 0 COMMENT 'The x location of the game object.',
@@ -1120,7 +1124,7 @@ CREATE TABLE `gameobject` (
   PRIMARY KEY (`guid`),
   KEY `idx_map` (`map`),
   KEY `idx_id` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=515631 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Gameobject System';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Gameobject System';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1271,6 +1275,7 @@ CREATE TABLE `gossip_menu_option` (
   `action_menu_id` mediumint(8) NOT NULL DEFAULT 0 COMMENT 'Gossip ID for the action (see gossip_menu.entry).',
   `action_poi_id` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'POI ID (See points_of_interest.entry).',
   `action_script_id` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'DB script ID (See dbscripts_on_gossip.id).',
+  `action_trainer_id` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The trainer list (npc_trainer_template) a trainer option opens; 0 opens the creature''s own.',
   `box_coded` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Flag for text entering into the pop-up box.',
   `box_money` int(11) unsigned NOT NULL DEFAULT 0 COMMENT 'Sum of money requested by pop-up box.',
   `box_text` text DEFAULT NULL COMMENT 'Text for the pop-up box.',
@@ -1344,8 +1349,8 @@ DROP TABLE IF EXISTS `instance_template`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `instance_template` (
-  `map` smallint(5) unsigned NOT NULL COMMENT 'Map ID (See Map.dbc).',
-  `parent` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Map ID of the parent instance See Map.dbc).',
+  `map` int(10) unsigned NOT NULL COMMENT 'Map ID (See Map.dbc).',
+  `parent` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Map ID of the parent instance See Map.dbc).',
   `levelMin` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Minimum allowed player level.',
   `levelMax` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Maximum allowed player level.',
   PRIMARY KEY (`map`)
@@ -1438,155 +1443,18 @@ DROP TABLE IF EXISTS `item_template`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `item_template` (
   `entry` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Item prototype ID.',
-  `class` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Class of the item.',
-  `subclass` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The subclass of the item template.',
-  `unk0` int(11) NOT NULL DEFAULT -1,
-  `name` varchar(255) NOT NULL DEFAULT '' COMMENT 'Item name.',
-  `displayid` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'A display model identifier for the Item.',
-  `Quality` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Quality of item.',
-  `Flags` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Item prototype flags.',
-  `Flags2` int(10) unsigned NOT NULL DEFAULT 0,
-  `Unknown` float NOT NULL,
-  `Unknown1` float NOT NULL,
-  `Unknown2` int(10) NOT NULL,
-  `BuyCount` tinyint(3) unsigned NOT NULL DEFAULT 1 COMMENT 'Stack size by vendors.',
-  `BuyPrice` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Item buying price (coppers).',
-  `SellPrice` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Item selling price (coppers).',
-  `InventoryType` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Inventory type.',
-  `AllowableClass` mediumint(9) NOT NULL DEFAULT -1 COMMENT 'Mask of allowed classes.',
-  `AllowableRace` mediumint(9) NOT NULL DEFAULT -1 COMMENT 'Mask of allowed races.',
-  `ItemLevel` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Level of item.',
-  `RequiredLevel` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Required level.',
-  `RequiredSkill` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Required skill type.',
-  `RequiredSkillRank` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Required skill value.',
-  `requiredspell` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Required spell (See Spell.dbc).',
-  `requiredhonorrank` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Required honor rank.',
-  `RequiredCityRank` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'DEPRECATED: the city rank required. City ranks did not make it into WoW.',
-  `RequiredReputationFaction` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Required faction for reputation check (See Faction.dbc).',
-  `RequiredReputationRank` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Required minimal reputation rank.',
-  `maxcount` smallint(5) NOT NULL DEFAULT -1 COMMENT 'The maximum amount of copies of the item that a character may have.',
-  `stackable` smallint(5) NOT NULL DEFAULT 1 COMMENT 'Maximum stack size.',
-  `ContainerSlots` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Defines the amount of slots for items of type container or ammunition container.',
-  `stat_type1` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value1` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_1` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_1` int(10) NOT NULL DEFAULT 0,
-  `stat_type2` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value2` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_2` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_2` int(10) NOT NULL DEFAULT 0,
-  `stat_type3` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value3` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_3` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_3` int(10) NOT NULL DEFAULT 0,
-  `stat_type4` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value4` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_4` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_4` int(10) NOT NULL DEFAULT 0,
-  `stat_type5` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value5` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_5` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_5` int(10) NOT NULL DEFAULT 0,
-  `stat_type6` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value6` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_6` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_6` int(10) NOT NULL DEFAULT 0,
-  `stat_type7` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value7` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_7` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_7` int(10) NOT NULL DEFAULT 0,
-  `stat_type8` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value8` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_8` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_8` int(10) NOT NULL DEFAULT 0,
-  `stat_type9` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value9` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_9` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_9` int(10) NOT NULL DEFAULT 0,
-  `stat_type10` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item. ',
-  `stat_value10` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
-  `stat_unk1_10` int(10) NOT NULL DEFAULT 0,
-  `stat_unk2_10` int(10) NOT NULL DEFAULT 0,
-  `ScalingStatDistribution` smallint(6) NOT NULL DEFAULT 0,
-  `DamageType` tinyint(3) unsigned NOT NULL DEFAULT 0,
-  `delay` int(10) NOT NULL COMMENT 'The delay in milliseconds between successive hits for the item.',
-  `RangedModRange` float NOT NULL DEFAULT 0,
-  `spellid_1` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the reference.',
-  `spelltrigger_1` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
-  `spellcharges_1` smallint(5) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry. ',
   `spellppmRate_1` float NOT NULL DEFAULT 0 COMMENT 'This controls the proc per minute rate for a spell.',
-  `spellcooldown_1` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
-  `spellcategory_1` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
-  `spellcategorycooldown_1` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
-  `spellid_2` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the references.',
-  `spelltrigger_2` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
-  `spellcharges_2` smallint(5) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry. ',
   `spellppmRate_2` float NOT NULL DEFAULT 0 COMMENT 'This controls the proc per minute rate for a spell.',
-  `spellcooldown_2` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
-  `spellcategory_2` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
-  `spellcategorycooldown_2` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
-  `spellid_3` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the references.',
-  `spelltrigger_3` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
-  `spellcharges_3` smallint(5) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry. ',
   `spellppmRate_3` float NOT NULL DEFAULT 0 COMMENT 'This controls the proc per minute rate for a spell.',
-  `spellcooldown_3` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
-  `spellcategory_3` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
-  `spellcategorycooldown_3` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
-  `spellid_4` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the references.',
-  `spelltrigger_4` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
-  `spellcharges_4` smallint(5) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry. ',
   `spellppmRate_4` float NOT NULL DEFAULT 0 COMMENT 'This controls the proc per minute rate for a spell.',
-  `spellcooldown_4` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
-  `spellcategory_4` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
-  `spellcategorycooldown_4` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
-  `spellid_5` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the references.',
-  `spelltrigger_5` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
-  `spellcharges_5` smallint(5) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry. ',
   `spellppmRate_5` float NOT NULL DEFAULT 0 COMMENT 'This controls the proc per minute rate for a spell.',
-  `spellcooldown_5` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
-  `spellcategory_5` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
-  `spellcategorycooldown_5` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
-  `bonding` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Defines if and how and item will be bound to a character. ',
-  `description` varchar(255) NOT NULL DEFAULT '' COMMENT 'A short - usually one sentence - description of the item. Mostly flavor texts.',
-  `PageText` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'If the item should be readable, e.g. for letters.',
-  `LanguageID` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The material to be used as background for items with page texts set.',
-  `PageMaterial` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The material to be used as background for items with page texts set.',
-  `startquest` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Quest ID (See quest_template.entry).',
-  `lockid` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Lock ID (See Lock.dbc).',
-  `Material` tinyint(4) NOT NULL DEFAULT 0 COMMENT 'Material type.',
-  `sheath` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The value of this field controls how characters will show or hide items worn, e.',
-  `RandomProperty` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Random property type (See item_enchantment_template.entry).',
-  `RandomSuffix` mediumint(8) unsigned NOT NULL DEFAULT 0,
-  `itemset` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'If an item is part of an item set, this references the item set''s identifier.',
   `MaxDurability` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'The maximum durability for an item.',
-  `area` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'If an item is only usable on a specific map, this is the reference.',
-  `Map` smallint(6) NOT NULL DEFAULT 0 COMMENT 'If an item is only usable on a specific map, this is the reference.',
-  `BagFamily` mediumint(9) NOT NULL DEFAULT 0 COMMENT 'If an item is a bag, this holds a bit-mask corresponding to bag families to whic',
-  `TotemCategory` mediumint(9) NOT NULL DEFAULT 0,
-  `socketColor_1` tinyint(4) NOT NULL DEFAULT 0,
-  `socketContent_1` mediumint(9) NOT NULL DEFAULT 0,
-  `socketColor_2` tinyint(4) NOT NULL DEFAULT 0,
-  `socketContent_2` mediumint(9) NOT NULL DEFAULT 0,
-  `socketColor_3` tinyint(4) NOT NULL DEFAULT 0,
-  `socketContent_3` mediumint(9) NOT NULL DEFAULT 0,
-  `socketBonus` mediumint(9) NOT NULL DEFAULT 0,
-  `GemProperties` mediumint(9) NOT NULL DEFAULT 0,
-  `RequiredDisenchantSkill` smallint(6) NOT NULL DEFAULT -1,
-  `ArmorDamageModifier` float NOT NULL DEFAULT 0,
-  `Duration` int(11) unsigned NOT NULL DEFAULT 0 COMMENT 'Items may have a duration set until the get removed from a character''s inventory',
-  `ItemLimitCategory` smallint(6) NOT NULL DEFAULT 0,
-  `HolidayId` int(11) unsigned NOT NULL DEFAULT 0,
   `DisenchantID` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Disenchant template (See disenchant_loot_template.entry).',
   `FoodType` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'If an item is usable as pet food, this table is the reference.',
-  `StatScalingFactor` float NOT NULL,
-  `Unknown400_1` int(10) unsigned NOT NULL DEFAULT 0,
-  `Unknown400_2` int(10) unsigned NOT NULL DEFAULT 0,
   `minMoneyLoot` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'This field specifies the minimum amount in a container holding money.',
   `maxMoneyLoot` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'This field specifies the maximum amount in a container holding money.',
   `ExtraFlags` tinyint(1) unsigned NOT NULL DEFAULT 0 COMMENT 'With these flags it is possible to set rare conditions on an item. ',
-  PRIMARY KEY (`entry`),
-  KEY `idx_name` (`name`),
-  KEY `items_index` (`class`)
+  PRIMARY KEY (`entry`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Item System';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -2427,6 +2295,9 @@ CREATE TABLE `npc_trainer` (
   `reqskill` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Required skill type.',
   `reqskillvalue` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Required skill value.',
   `reqlevel` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Required level.',
+  `reqability1` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell the player must know to learn this one.',
+  `reqability2` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell the player must know to learn this one.',
+  `reqability3` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell the player must know to learn this one.',
   UNIQUE KEY `entry_spell` (`entry`,`spell`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -2445,6 +2316,9 @@ CREATE TABLE `npc_trainer_template` (
   `reqskill` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'The required skill to be able to learn the spell.',
   `reqskillvalue` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'The minimum skill level required for the skill referenced in reqskill.',
   `reqlevel` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The character level required in order to learn the spell.',
+  `reqability1` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell the player must know to learn this one.',
+  `reqability2` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell the player must know to learn this one.',
+  `reqability3` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'A spell the player must know to learn this one.',
   UNIQUE KEY `entry_spell` (`entry`,`spell`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -2458,7 +2332,7 @@ DROP TABLE IF EXISTS `npc_vendor`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `npc_vendor` (
   `entry` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Creature ID (See creature_template.entry).',
-  `item` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Item ID (See item_template.entry).',
+  `item` mediumint(8) NOT NULL DEFAULT 0 COMMENT 'Item ID (See item_template.entry).',
   `maxcount` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Items available.',
   `incrtime` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Restoration time, sec.',
   `ExtendedCost` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -2476,7 +2350,7 @@ DROP TABLE IF EXISTS `npc_vendor_template`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `npc_vendor_template` (
   `entry` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'The unique identifier for the vending template.',
-  `item` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Template ID of the item. ',
+  `item` mediumint(8) NOT NULL DEFAULT 0 COMMENT 'Template ID of the item. ',
   `maxcount` smallint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'The maximum amount of the item a vendor should carry',
   `incrtime` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'How frequently a vendor will restock an item having a maximum count. ',
   `ExtendedCost` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -2621,7 +2495,7 @@ DROP TABLE IF EXISTS `playercreateinfo`;
 CREATE TABLE `playercreateinfo` (
   `race` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'A bit-mask corresponding to races that should get the spell. ',
   `class` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'A bit-mask corresponding to class that should get the spell.',
-  `map` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'The map ID (See Map.dbc)',
+  `map` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The map ID (See Map.dbc)',
   `zone` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'A zone identifier.',
   `position_x` float NOT NULL DEFAULT 0 COMMENT 'The X position for the characters initial position.',
   `position_y` float NOT NULL DEFAULT 0 COMMENT 'The Y position for the characters initial position.',
@@ -2916,7 +2790,8 @@ CREATE TABLE `quest_template` (
   `RequiredMaxRepValue` mediumint(9) NOT NULL DEFAULT 0 COMMENT 'The highest reputation value allowed for obtaining the quest.',
   `SuggestedPlayers` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Recommended  number of players to complete quest. ',
   `LimitTime` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The time limit to complete the quest.',
-  `QuestFlags` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'The quest flags give additional details on the quest type.',
+  `QuestFlags` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The quest flags give additional details on the quest type.',
+  `MinimapTargetMark` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The objectives the client marks on the minimap, one bit each.',
   `SpecialFlags` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Flags used to define special behaviour.',
   `CharTitleId` tinyint(3) unsigned NOT NULL DEFAULT 0,
   `PlayersSlain` tinyint(3) unsigned NOT NULL DEFAULT 0,
@@ -3032,6 +2907,7 @@ CREATE TABLE `quest_template` (
   `RewRepValue3` mediumint(9) NOT NULL DEFAULT 0,
   `RewRepValue4` mediumint(9) NOT NULL DEFAULT 0,
   `RewRepValue5` mediumint(9) NOT NULL DEFAULT 0,
+  `RewRepMask` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The reward factions the client shows.',
   `RewHonorAddition` int(10) unsigned NOT NULL DEFAULT 0,
   `RewHonorMultiplier` float NOT NULL DEFAULT 0,
   `RewOrReqMoney` int(11) NOT NULL DEFAULT 0 COMMENT 'Required money for starting the quest, or award money for completing the quest.',
@@ -3040,7 +2916,7 @@ CREATE TABLE `quest_template` (
   `RewSpellCast` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Spell ID of additional spell to be cast, different to RewSpell.',
   `RewMailTemplateId` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'mail_loot_template Entry ID of mail to be sent as a reward.',
   `RewMailDelaySecs` int(11) unsigned NOT NULL DEFAULT 0 COMMENT 'The number of seconds to wait before sending the reward mail.',
-  `PointMapId` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'A location (POI) to be highlighted on the map while the quest is active.',
+  `PointMapId` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'A location (POI) to be highlighted on the map while the quest is active.',
   `PointX` float NOT NULL DEFAULT 0 COMMENT 'X coordinate of quest POI.',
   `PointY` float NOT NULL DEFAULT 0 COMMENT 'Y coordinate of quest POI.',
   `PointOpt` mediumint(8) unsigned NOT NULL DEFAULT 0,
@@ -3480,7 +3356,7 @@ DROP TABLE IF EXISTS `spell_target_position`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `spell_target_position` (
   `id` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'The spell identifier. The value has to match with a defined spell identifier.',
-  `target_map` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'The target map''s identifier.',
+  `target_map` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The target map''s identifier.',
   `target_position_x` float NOT NULL DEFAULT 0 COMMENT 'The X position on the target map.',
   `target_position_y` float NOT NULL DEFAULT 0 COMMENT 'The Y position on the target map.',
   `target_position_z` float NOT NULL DEFAULT 0 COMMENT 'The Z position on the target map.',
@@ -3565,26 +3441,187 @@ CREATE TABLE `vehicle_accessory` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `warden`
+-- Table structure for table `item_sparse`
 --
 
-DROP TABLE IF EXISTS `warden`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `warden` (
-  `id` smallint(5) unsigned NOT NULL COMMENT 'Check ID from warden_checks',
-  `build` smallint(5) unsigned NOT NULL COMMENT 'Client build',
-  `type` tinyint(3) unsigned DEFAULT NULL COMMENT 'Check Type',
-  `data` varchar(48) NOT NULL DEFAULT '',
-  `str` varchar(20) NOT NULL DEFAULT '',
-  `address` int(10) unsigned NOT NULL DEFAULT 0,
-  `length` tinyint(3) unsigned NOT NULL DEFAULT 0,
-  `result` varchar(24) NOT NULL DEFAULT '',
-  `comment` varchar(50) DEFAULT '' COMMENT 'Description of what the check is',
-  PRIMARY KEY (`id`,`build`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;
+DROP TABLE IF EXISTS `item_sparse`;
+CREATE TABLE `item_sparse` (
+  `entry` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Item prototype ID (See item_template.entry).',
+  `class` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Class of the item.',
+  `subclass` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The subclass of the item template.',
+  `unk0` int(11) NOT NULL DEFAULT -1,
+  `name` varchar(255) NOT NULL DEFAULT '' COMMENT 'Item name.',
+  `displayid` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'A display model identifier for the Item.',
+  `Quality` int(11) NOT NULL DEFAULT 0 COMMENT 'Quality of item.',
+  `Flags` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Item prototype flags.',
+  `Flags2` int(10) unsigned NOT NULL DEFAULT 0,
+  `Unknown` float NOT NULL DEFAULT 0,
+  `Unknown1` float NOT NULL DEFAULT 0,
+  `BuyCount` int(11) NOT NULL DEFAULT 1 COMMENT 'Stack size by vendors.',
+  `BuyPrice` int(11) NOT NULL DEFAULT 0 COMMENT 'Item buying price (coppers).',
+  `SellPrice` int(11) NOT NULL DEFAULT 0 COMMENT 'Item selling price (coppers).',
+  `InventoryType` int(11) NOT NULL DEFAULT 0 COMMENT 'Inventory type.',
+  `AllowableClass` int(11) NOT NULL DEFAULT -1 COMMENT 'Mask of allowed classes.',
+  `AllowableRace` int(11) NOT NULL DEFAULT -1 COMMENT 'Mask of allowed races.',
+  `ItemLevel` int(11) NOT NULL DEFAULT 0 COMMENT 'Level of item.',
+  `RequiredLevel` int(11) NOT NULL DEFAULT 0 COMMENT 'Required level.',
+  `RequiredSkill` int(11) NOT NULL DEFAULT 0 COMMENT 'Required skill type.',
+  `RequiredSkillRank` int(11) NOT NULL DEFAULT 0 COMMENT 'Required skill value.',
+  `requiredspell` int(11) NOT NULL DEFAULT 0 COMMENT 'Required spell (See Spell.dbc).',
+  `requiredhonorrank` int(11) NOT NULL DEFAULT 0 COMMENT 'Required honor rank.',
+  `RequiredCityRank` int(11) NOT NULL DEFAULT 0 COMMENT 'DEPRECATED: the city rank required. City ranks did not make it into WoW.',
+  `RequiredReputationFaction` int(11) NOT NULL DEFAULT 0 COMMENT 'Required faction for reputation check (See Faction.dbc).',
+  `RequiredReputationRank` int(11) NOT NULL DEFAULT 0 COMMENT 'Required minimal reputation rank.',
+  `maxcount` int(11) NOT NULL DEFAULT -1 COMMENT 'The maximum amount of copies of the item that a character may have.',
+  `stackable` int(11) NOT NULL DEFAULT 1 COMMENT 'Maximum stack size.',
+  `ContainerSlots` int(11) NOT NULL DEFAULT 0 COMMENT 'Defines the amount of slots for items of type container or ammunition container.',
+  `stat_type1` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value1` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_1` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_1` int(11) NOT NULL DEFAULT 0,
+  `stat_type2` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value2` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_2` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_2` int(11) NOT NULL DEFAULT 0,
+  `stat_type3` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value3` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_3` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_3` int(11) NOT NULL DEFAULT 0,
+  `stat_type4` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value4` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_4` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_4` int(11) NOT NULL DEFAULT 0,
+  `stat_type5` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value5` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_5` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_5` int(11) NOT NULL DEFAULT 0,
+  `stat_type6` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value6` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_6` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_6` int(11) NOT NULL DEFAULT 0,
+  `stat_type7` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value7` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_7` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_7` int(11) NOT NULL DEFAULT 0,
+  `stat_type8` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value8` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_8` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_8` int(11) NOT NULL DEFAULT 0,
+  `stat_type9` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value9` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_9` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_9` int(11) NOT NULL DEFAULT 0,
+  `stat_type10` int(11) NOT NULL DEFAULT 0 COMMENT 'An item modifier to apply for this item.',
+  `stat_value10` int(11) NOT NULL DEFAULT 0 COMMENT 'The value to add for the matching modifier.',
+  `stat_unk1_10` int(11) NOT NULL DEFAULT 0,
+  `stat_unk2_10` int(11) NOT NULL DEFAULT 0,
+  `ScalingStatDistribution` int(11) NOT NULL DEFAULT 0,
+  `DamageType` int(11) NOT NULL DEFAULT 0,
+  `delay` int(11) NOT NULL DEFAULT 0 COMMENT 'The delay in milliseconds between successive hits for the item.',
+  `RangedModRange` float NOT NULL DEFAULT 0,
+  `spellid_1` int(11) NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the reference.',
+  `spelltrigger_1` int(11) NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
+  `spellcharges_1` int(11) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry.',
+  `spellcooldown_1` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
+  `spellcategory_1` int(11) NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
+  `spellcategorycooldown_1` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
+  `spellid_2` int(11) NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the references.',
+  `spelltrigger_2` int(11) NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
+  `spellcharges_2` int(11) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry.',
+  `spellcooldown_2` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
+  `spellcategory_2` int(11) NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
+  `spellcategorycooldown_2` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
+  `spellid_3` int(11) NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the references.',
+  `spelltrigger_3` int(11) NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
+  `spellcharges_3` int(11) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry.',
+  `spellcooldown_3` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
+  `spellcategory_3` int(11) NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
+  `spellcategorycooldown_3` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
+  `spellid_4` int(11) NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the references.',
+  `spelltrigger_4` int(11) NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
+  `spellcharges_4` int(11) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry.',
+  `spellcooldown_4` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
+  `spellcategory_4` int(11) NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
+  `spellcategorycooldown_4` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
+  `spellid_5` int(11) NOT NULL DEFAULT 0 COMMENT 'If the item can cast or trigger a spell, this is the references.',
+  `spelltrigger_5` int(11) NOT NULL DEFAULT 0 COMMENT 'The type of trigger for the matching spellid entry.',
+  `spellcharges_5` int(11) NOT NULL DEFAULT 0 COMMENT 'The amount of charges for the spell referenced in the matching spellid entry.',
+  `spellcooldown_5` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell.',
+  `spellcategory_5` int(11) NOT NULL DEFAULT 0 COMMENT 'A spell category identifier.',
+  `spellcategorycooldown_5` int(11) NOT NULL DEFAULT -1 COMMENT 'The cooldown in milliseconds for the matching spell category.',
+  `bonding` int(11) NOT NULL DEFAULT 0 COMMENT 'Defines if and how and item will be bound to a character.',
+  `description` varchar(255) NOT NULL DEFAULT '' COMMENT 'A short - usually one sentence - description of the item. Mostly flavor texts.',
+  `PageText` int(11) NOT NULL DEFAULT 0 COMMENT 'If the item should be readable, e.g. for letters.',
+  `LanguageID` int(11) NOT NULL DEFAULT 0 COMMENT 'The language a readable item is written in (See Languages.dbc).',
+  `PageMaterial` int(11) NOT NULL DEFAULT 0 COMMENT 'The material to be used as background for items with page texts set.',
+  `startquest` int(11) NOT NULL DEFAULT 0 COMMENT 'Quest ID (See quest_template.entry).',
+  `lockid` int(11) NOT NULL DEFAULT 0 COMMENT 'Lock ID (See Lock.dbc).',
+  `Material` int(11) NOT NULL DEFAULT 0 COMMENT 'Material type.',
+  `sheath` int(11) NOT NULL DEFAULT 0 COMMENT 'How the item is sheathed when worn.',
+  `RandomProperty` int(11) NOT NULL DEFAULT 0 COMMENT 'Random property type (See item_enchantment_template.entry).',
+  `RandomSuffix` int(11) NOT NULL DEFAULT 0,
+  `itemset` int(11) NOT NULL DEFAULT 0 COMMENT 'If an item is part of an item set, this references the item set''s identifier.',
+  `area` int(11) NOT NULL DEFAULT 0 COMMENT 'If an item is only usable in a specific zone, this is the reference (See AreaTable.dbc).',
+  `Map` int(11) NOT NULL DEFAULT 0 COMMENT 'If an item is only usable on a specific map, this is the reference (See Map.dbc).',
+  `BagFamily` int(11) NOT NULL DEFAULT 0 COMMENT 'If an item is a bag, a bit-mask of the item families it may hold.',
+  `TotemCategory` int(11) NOT NULL DEFAULT 0,
+  `socketColor_1` int(11) NOT NULL DEFAULT 0,
+  `socketContent_1` int(11) NOT NULL DEFAULT 0,
+  `socketColor_2` int(11) NOT NULL DEFAULT 0,
+  `socketContent_2` int(11) NOT NULL DEFAULT 0,
+  `socketColor_3` int(11) NOT NULL DEFAULT 0,
+  `socketContent_3` int(11) NOT NULL DEFAULT 0,
+  `socketBonus` int(11) NOT NULL DEFAULT 0,
+  `GemProperties` int(11) NOT NULL DEFAULT 0,
+  `ArmorDamageModifier` float NOT NULL DEFAULT 0,
+  `Duration` int(11) NOT NULL DEFAULT 0 COMMENT 'Items may have a duration set until the get removed from a character''s inventory',
+  `ItemLimitCategory` int(11) NOT NULL DEFAULT 0,
+  `HolidayId` int(11) NOT NULL DEFAULT 0,
+  `StatScalingFactor` float NOT NULL DEFAULT 0,
+  `Unknown400_1` int(11) NOT NULL DEFAULT 0,
+  `Unknown400_2` int(11) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`entry`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='The client fields of the items the client files do not hold';
 
-/*!40101 SET character_set_client = @saved_cs_client */;
+--
+-- Table structure for table `lfg_dungeon_entrances`
+--
+
+DROP TABLE IF EXISTS `lfg_dungeon_entrances`;
+CREATE TABLE `lfg_dungeon_entrances` (
+  `dungeonId` mediumint(8) unsigned NOT NULL COMMENT 'LFGDungeons.dbc id',
+  `position_x` float NOT NULL DEFAULT 0,
+  `position_y` float NOT NULL DEFAULT 0,
+  `position_z` float NOT NULL DEFAULT 0,
+  `orientation` float NOT NULL DEFAULT 0,
+  `comment` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`dungeonId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Dungeon Finder Entrance Overrides';
+
+--
+-- Table structure for table `warden_checks`
+--
+
+DROP TABLE IF EXISTS `warden_checks`;
+CREATE TABLE `warden_checks` (
+  `build` smallint(5) unsigned NOT NULL,
+  `platform` varbinary(4) NOT NULL,
+  `locale` binary(4) NOT NULL,
+  `check_id` int(10) unsigned NOT NULL,
+  `type` tinyint(3) unsigned NOT NULL,
+  `enabled` tinyint(3) unsigned NOT NULL,
+  `sort_order` smallint(5) unsigned NOT NULL,
+  `evidence_class` tinyint(3) unsigned NOT NULL,
+  `module` varbinary(255) NOT NULL DEFAULT '',
+  `address` int(10) unsigned NOT NULL DEFAULT 0,
+  `length` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `request` varbinary(255) NOT NULL DEFAULT '',
+  `expected` varbinary(255) NOT NULL DEFAULT '',
+  `comment` varchar(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (`build`,`platform`,`locale`,`check_id`),
+  UNIQUE KEY `uq_warden_checks_profile_order` (`build`,`platform`,`locale`,`sort_order`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Exact typed Warden check catalogue';
+
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
 /*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;

@@ -1,7 +1,7 @@
 -- ---------------------------------------- 
 -- --        CLEAR DOWN THE TABLE        -- 
 -- ---------------------------------------- 
-TRUNCATE TABLE `warden`; 
+TRUNCATE TABLE `warden_checks`; 
 -- ---------------------------------------- 
 -- MySQL dump 10.13  Distrib 5.5.37, for Win32 (x86)
 --
@@ -21,12 +21,12 @@ TRUNCATE TABLE `warden`;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
--- Dumping data for table `warden`
+-- Dumping data for table `warden_checks`
 --
 
-LOCK TABLES `warden` WRITE;
-/*!40000 ALTER TABLE `warden` DISABLE KEYS */;
-/*!40000 ALTER TABLE `warden` ENABLE KEYS */;
+LOCK TABLES `warden_checks` WRITE;
+/*!40000 ALTER TABLE `warden_checks` DISABLE KEYS */;
+/*!40000 ALTER TABLE `warden_checks` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
@@ -38,4 +38,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-08-31 20:17:08
+-- Dump completed on 2024-08-31 20:16:52

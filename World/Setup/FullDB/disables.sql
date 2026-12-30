@@ -26,6 +26,10 @@ TRUNCATE TABLE `disables`;
 
 LOCK TABLES `disables` WRITE;
 /*!40000 ALTER TABLE `disables` DISABLE KEYS */;
+INSERT INTO `disables` (`sourceType`, `entry`, `flags`, `data`, `comment`) VALUES 
+(0,50162,0,0,'Missing EffectTriggered handler'),
+(0,70085,0,0,'Missing EffectTriggered handler'),
+(0,81261,64,0,'Solar Beam silence: no line of sight');
 /*!40000 ALTER TABLE `disables` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

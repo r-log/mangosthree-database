@@ -28,7 +28,6 @@ LOCK TABLES `npc_vendor_template` WRITE;
 /*!40000 ALTER TABLE `npc_vendor_template` DISABLE KEYS */;
 INSERT INTO `npc_vendor_template` (`entry`, `item`, `maxcount`, `incrtime`, `ExtendedCost`, `condition_id`) VALUES 
 (33238,4470,0,0,0,0),
-(33238,5565,0,0,0,0),
 (33238,16583,0,0,0,0),
 (33238,17020,0,0,0,0),
 (33238,17021,0,0,0,0),
@@ -48,10 +47,8 @@ INSERT INTO `npc_vendor_template` (`entry`, `item`, `maxcount`, `incrtime`, `Ext
 (33238,33454,0,0,0,0),
 (33238,35949,0,0,0,0),
 (33238,35954,0,0,0,0),
-(33238,37201,0,0,0,0),
 (33238,44605,0,0,0,0),
 (33239,4470,0,0,0,0),
-(33239,5565,0,0,0,0),
 (33239,16583,0,0,0,0),
 (33239,17020,0,0,0,0),
 (33239,17021,0,0,0,0),
@@ -71,7 +68,6 @@ INSERT INTO `npc_vendor_template` (`entry`, `item`, `maxcount`, `incrtime`, `Ext
 (33239,33454,0,0,0,0),
 (33239,35949,0,0,0,0),
 (33239,35954,0,0,0,0),
-(33239,37201,0,0,0,0),
 (33239,44605,0,0,0,0);
 /*!40000 ALTER TABLE `npc_vendor_template` ENABLE KEYS */;
 UNLOCK TABLES;

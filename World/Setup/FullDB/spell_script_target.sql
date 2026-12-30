@@ -2039,8 +2039,8 @@ INSERT INTO `spell_script_target` (`entry`, `type`, `targetEntry`, `inverseEffec
 (58766,1,28860,0),
 (58825,1,27733,0),
 (58836,1,31216,0),
-(58836,1,47243,0),
 (58836,1,47244,0),
+(58836,1,47243,0),
 (59008,1,31236,0),
 (59125,1,31517,0),
 (59189,1,30173,0),
@@ -5002,7 +5002,8 @@ INSERT INTO `spell_script_target` (`entry`, `type`, `targetEntry`, `inverseEffec
 (110289,0,176210,0),
 (110312,0,176210,0),
 (110763,0,176210,0),
-(110768,0,176210,0);
+(110768,0,176210,0),
+(63282,1,32927,0);
 /*!40000 ALTER TABLE `spell_script_target` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
