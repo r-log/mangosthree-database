@@ -225,6 +225,8 @@ fi
 for TABLE in \
 achievement_criteria_requirement \
 achievement_reward \
+archaeology_digsite \
+archaeology_find \
 areatrigger_involvedrelation \
 areatrigger_tavern \
 areatrigger_teleport \
@@ -271,6 +273,7 @@ game_event_creature_data \
 game_event_gameobject \
 game_event_mail \
 game_event_quest \
+game_event_yell \
 game_graveyard_zone \
 game_tele \
 game_weather \
@@ -332,6 +335,7 @@ pool_gameobject_template \
 pool_pool \
 pool_template \
 prospecting_loot_template \
+quest_contest \
 quest_phase_maps \
 quest_poi \
 quest_poi_points \
