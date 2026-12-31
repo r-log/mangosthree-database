@@ -2781,6 +2781,27 @@ CREATE TABLE `quest_daily_rotation` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `quest_money_level`
+--
+
+DROP TABLE IF EXISTS `quest_money_level`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `quest_money_level` (
+  `level` tinyint(3) unsigned NOT NULL COMMENT 'Level of the player, 1 to 85.',
+  `money1` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Copper of share 1.',
+  `money2` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Copper of share 2.',
+  `money3` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Copper of share 3.',
+  `money4` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Copper of share 4.',
+  `money5` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Copper of share 5.',
+  `money6` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Copper of share 6.',
+  `money7` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Copper of share 7.',
+  `money8` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'Copper of share 8.',
+  PRIMARY KEY (`level`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Quest reward money by player level';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `quest_phase_maps`
 --
 
@@ -2995,6 +3016,7 @@ CREATE TABLE `quest_template` (
   `RewHonorMultiplier` float NOT NULL DEFAULT 0,
   `RewOrReqMoney` int(11) NOT NULL DEFAULT 0 COMMENT 'Required money for starting the quest, or award money for completing the quest.',
   `RewMoneyMaxLevel` int(10) unsigned NOT NULL DEFAULT 0 COMMENT 'The amount of experience or money to be rewarded.',
+  `RewMoneyId` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Column of quest_money_level that pays by the player''s level, 0 for RewOrReqMoney.',
   `RewSpell` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Spell ID of spell to be cast as a reward.',
   `RewSpellCast` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Spell ID of additional spell to be cast, different to RewSpell.',
   `RewMailTemplateId` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'mail_loot_template Entry ID of mail to be sent as a reward.',

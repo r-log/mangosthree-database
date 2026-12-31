@@ -336,6 +336,7 @@ pool_pool \
 pool_template \
 prospecting_loot_template \
 quest_contest \
+quest_money_level \
 quest_phase_maps \
 quest_poi \
 quest_poi_points \
