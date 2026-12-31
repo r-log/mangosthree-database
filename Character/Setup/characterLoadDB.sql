@@ -263,6 +263,53 @@ CREATE TABLE `character_action` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `character_archaeology_history`
+--
+
+DROP TABLE IF EXISTS `character_archaeology_history`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `character_archaeology_history` (
+  `guid` int(11) unsigned NOT NULL COMMENT 'Character guid',
+  `project` smallint(5) unsigned NOT NULL COMMENT 'ResearchProject.dbc id',
+  `count` int(11) unsigned NOT NULL DEFAULT 0 COMMENT 'Times solved',
+  `first_time` int(11) unsigned NOT NULL DEFAULT 0 COMMENT 'Unix time of the first solve',
+  PRIMARY KEY (`guid`,`project`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Archaeology solve history';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `character_archaeology_project`
+--
+
+DROP TABLE IF EXISTS `character_archaeology_project`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `character_archaeology_project` (
+  `guid` int(11) unsigned NOT NULL COMMENT 'Character guid',
+  `branch` tinyint(3) unsigned NOT NULL COMMENT 'ResearchBranch.dbc id',
+  `project` smallint(5) unsigned NOT NULL COMMENT 'ResearchProject.dbc id',
+  PRIMARY KEY (`guid`,`branch`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Archaeology current projects';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `character_archaeology_site`
+--
+
+DROP TABLE IF EXISTS `character_archaeology_site`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `character_archaeology_site` (
+  `guid` int(11) unsigned NOT NULL COMMENT 'Character guid',
+  `site` smallint(5) unsigned NOT NULL COMMENT 'ResearchSite.dbc id',
+  `finds` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Finds taken so far',
+  `spot` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'Spot of the present find',
+  PRIMARY KEY (`guid`,`site`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Archaeology dig sites';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `character_aura`
 --
 
