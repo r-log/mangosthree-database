@@ -326,7 +326,6 @@ INSERT INTO `db_script_string` (`entry`, `content_default`, `content_loc1`, `con
 (2000000299,'I feel... different.',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'Я чувствую себя... иначе.',NULL,NULL,NULL,0,0,0,0,NULL),
 (2000000300,'No more mister nice wolvar!',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'Больше не будет мистера хорошего волчера!',NULL,NULL,NULL,0,0,0,0,NULL),
 (2000000301,'Rageclaw free! Troll die now!',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'Яростный коготь свободен! Тролль сейчас умирать!',NULL,NULL,NULL,0,0,0,0,NULL),
-(2000000302,'We have a winner! $N is the Master Angler!',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'А вот и наш победитель! $N заслужил звание лучшего рыболова!',NULL,NULL,NULL,0,6,0,0,NULL),
 (2000000303,'Metallic specimen of foreign origin detected.',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,0,0,0,NULL),
 (2000000304,'Beginning analysis...',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,0,0,0,NULL),
 (2000000305,'Specimen identified as an alloy of saronite and iron.',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,0,0,0,NULL),

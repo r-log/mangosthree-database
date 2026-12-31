@@ -1072,6 +1072,25 @@ CREATE TABLE `game_event_quest` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `game_event_yell`
+--
+
+DROP TABLE IF EXISTS `game_event_yell`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `game_event_yell` (
+  `event` smallint(5) unsigned NOT NULL COMMENT 'Event ID (see game_event.entry).',
+  `moment` tinyint(3) unsigned NOT NULL COMMENT '0 the event starts, 1 it ends, 2 its contest is won.',
+  `speaker` mediumint(8) unsigned NOT NULL COMMENT 'Creature entry that yells; it need not be spawned.',
+  `text` mediumint(8) unsigned NOT NULL COMMENT 'See mangos_string.entry. $N is the winner.',
+  `map` smallint(5) unsigned NOT NULL COMMENT 'Map of the players who hear it.',
+  `zone` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'Their zone, 0 for the whole map.',
+  `other_zone` smallint(5) unsigned NOT NULL DEFAULT 0 COMMENT 'A second zone, or 0.',
+  PRIMARY KEY (`event`,`moment`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='What game events yell';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `game_graveyard_zone`
 --
 
@@ -2729,6 +2748,20 @@ CREATE TABLE `prospecting_loot_template` (
   `condition_id` mediumint(8) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`entry`,`item`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Loot System';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `quest_contest`
+--
+
+DROP TABLE IF EXISTS `quest_contest`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `quest_contest` (
+  `quest` mediumint(8) unsigned NOT NULL COMMENT 'A quest of a game event that the first hand-in wins.',
+  `consolation_quest` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Quest offered only once it is won, or 0.',
+  PRIMARY KEY (`quest`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Contest quests';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --

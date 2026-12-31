@@ -1504,6 +1504,21 @@ CREATE TABLE `pvpstats_players` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `quest_contest_winner`
+--
+
+DROP TABLE IF EXISTS `quest_contest_winner`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `quest_contest_winner` (
+  `quest` mediumint(8) unsigned NOT NULL COMMENT 'Contest quest (world quest_contest.quest).',
+  `guid` int(11) unsigned NOT NULL COMMENT 'The winner''s character guid.',
+  `time` bigint(20) unsigned NOT NULL COMMENT 'Unix time of the winning hand-in.',
+  PRIMARY KEY (`quest`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Winners of the quest contests';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `quest_tracker`
 --
 DROP TABLE IF EXISTS `quest_tracker`;

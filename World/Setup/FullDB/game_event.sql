@@ -40,8 +40,6 @@ INSERT INTO `game_event` (`entry`, `start_time`, `end_time`, `occurence`, `lengt
 (11,'2022-09-05 17:01:00','2037-12-29 21:00:00',525600,10080,321,'Harvest Festival'),
 (12,'2022-10-17 17:00:00','2037-12-31 04:00:00',525600,20160,324,'Hallow\'s End'),
 (13,'0000-00-00 00:00:00','0000-00-00 00:00:00',525600,28800,0,'Elemental Invasions'),
-(14,'2022-12-19 11:50:00','2037-12-30 11:00:00',10080,130,0,'Fishing Extravaganza Announce'),
-(15,'2022-12-19 12:00:00','2037-12-27 11:00:00',10080,120,301,'Fishing Extravaganza'),
 (16,'2022-11-30 19:00:00','2037-12-30 14:00:00',180,120,0,'Gurubashi Arena Booty Run'),
 (17,'0000-00-00 00:00:00','0000-00-00 00:00:00',525600,28800,0,'Scourge Invasion'),
 (18,'2022-11-15 19:01:00','2037-11-19 17:00:00',60480,5758,283,'Call to Arms: Alterac Valley!'),
@@ -71,7 +69,6 @@ INSERT INTO `game_event` (`entry`, `start_time`, `end_time`, `occurence`, `lengt
 (42,'2022-12-06 19:01:00','2037-12-10 17:00:00',60480,5758,420,'Call to Arms: Isle of Conquest!'),
 (43,'2022-11-30 19:15:00','2037-12-30 17:00:00',60,5,0,'Hammerfall Under Attack'),
 (44,'2022-11-30 19:00:00','2037-12-30 17:00:00',5,5,0,'Thrallmar Demon Attack'),
-(45,'2022-12-18 09:00:00','2037-12-26 10:00:00',10080,60,424,'Kalu\'ak Fishing Derby'),
 (46,'2022-09-07 17:00:01','2037-12-07 06:00:01',432000,86400,0,'Zalazane\'s Fall'),
 (47,'2022-09-07 17:00:01','2037-12-07 06:00:01',432000,86400,0,'Operation: Gnomeregan'),
 (48,'0000-00-00 00:00:00','0000-00-00 00:00:00',432000,86400,0,'Twilight\'s Cult & Elemental Invasion'),
@@ -122,3 +119,14 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2024-08-31 20:16:55
+
+-- The weekly fishing contests keep the realm's own time, as the client's calendar shows them: these rows are
+-- read in the time zone of the server, not in the dump's UTC.
+DELETE FROM `game_event` WHERE `entry` IN (14,15,45,81,82,83);
+INSERT INTO `game_event` (`entry`, `start_time`, `end_time`, `occurence`, `length`, `holiday`, `description`) VALUES
+(14,'2022-12-18 11:50:00','2037-12-30 11:00:00',10080,130,0,'Fishing Extravaganza Announce'),
+(15,'2022-12-18 14:00:00','2037-12-27 14:00:00',10080,120,301,'Fishing Extravaganza'),
+(45,'2022-12-17 14:00:00','2037-12-26 14:00:00',10080,60,424,'Kalu\'ak Fishing Derby'),
+(81,'2022-12-18 13:00:00','2037-12-27 14:00:00',10080,240,0,'Fishing Extravaganza Fishmasters'),
+(82,'2022-12-17 13:00:00','2037-12-26 14:00:00',10080,180,0,'Kalu\'ak Fishing Derby Elder'),
+(83,'2022-12-17 13:55:00','2037-12-26 14:00:00',10080,5,0,'Kalu\'ak Fishing Derby Warning');
