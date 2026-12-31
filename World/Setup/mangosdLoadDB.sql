@@ -80,6 +80,40 @@ CREATE TABLE `achievement_reward` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `archaeology_digsite`
+--
+
+DROP TABLE IF EXISTS `archaeology_digsite`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `archaeology_digsite` (
+  `site` smallint(5) unsigned NOT NULL COMMENT 'Dig site (ResearchSite.dbc).',
+  `branch` tinyint(3) unsigned NOT NULL COMMENT 'Race of its finds (ResearchBranch.dbc).',
+  `skill` smallint(5) unsigned NOT NULL COMMENT 'Least Archaeology skill for the site to be chosen.',
+  `level` tinyint(3) unsigned NOT NULL COMMENT 'Least character level for the site to be chosen.',
+  `comment` varchar(100) NOT NULL DEFAULT '' COMMENT 'Site and zone.',
+  PRIMARY KEY (`site`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `archaeology_find`
+--
+
+DROP TABLE IF EXISTS `archaeology_find`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `archaeology_find` (
+  `site` smallint(5) unsigned NOT NULL COMMENT 'Dig site (archaeology_digsite.site).',
+  `spot` tinyint(3) unsigned NOT NULL COMMENT 'Spot within the site, from 0 without gaps.',
+  `position_x` float NOT NULL,
+  `position_y` float NOT NULL,
+  `position_z` float NOT NULL,
+  PRIMARY KEY (`site`,`spot`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `areatrigger_tavern`
 --
 
@@ -1168,7 +1202,7 @@ DROP TABLE IF EXISTS `gameobject_loot_template`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `gameobject_loot_template` (
   `entry` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'The ID of the loot definition (loot template).',
-  `item` mediumint(8) unsigned NOT NULL DEFAULT 0 COMMENT 'Template ID of the item which can be included into the loot.',
+  `item` mediumint(8) NOT NULL DEFAULT 0 COMMENT 'Item of the loot, or a currency as its negated CurrencyTypes.dbc id.',
   `ChanceOrQuestChance` float NOT NULL DEFAULT 100 COMMENT 'Meaning of that field is a bit different depending on its sign.',
   `groupid` tinyint(3) unsigned NOT NULL DEFAULT 0 COMMENT 'A group is a set of loot definitions.',
   `mincountOrRef` mediumint(9) NOT NULL DEFAULT 1 COMMENT 'The total number of copies of an item or may reference another loot template',

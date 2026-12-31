@@ -1,0 +1,222 @@
+-- ---------------------------------------- 
+-- --        CLEAR DOWN THE TABLE        -- 
+-- ---------------------------------------- 
+TRUNCATE TABLE `archaeology_digsite`; 
+-- ---------------------------------------- 
+-- MySQL dump 10.13  Distrib 5.5.37, for Win32 (x86)
+--
+-- Host: localhost    Database: mangos3
+-- ------------------------------------------------------
+-- Server version	11.5.2-MariaDB
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@SESSION.TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Dumping data for table `archaeology_digsite`
+--
+
+LOCK TABLES `archaeology_digsite` WRITE;
+/*!40000 ALTER TABLE `archaeology_digsite` DISABLE KEYS */;
+INSERT INTO `archaeology_digsite` (`site`, `branch`, `skill`, `level`, `comment`) VALUES 
+(9,1,1,10,'Ironband\'s Excavation Site, Loch Modan'),
+(10,1,1,20,'Ironbeard\'s Tomb, Wetlands'),
+(12,1,1,20,'Whelgar\'s Excavation Site, Wetlands'),
+(13,3,1,20,'Greenwarden\'s Fossil Bank, Wetlands'),
+(15,1,1,25,'Thoradin\'s Wall, Arathi Highlands'),
+(18,8,1,25,'Witherbark Digsite, Arathi Highlands'),
+(19,1,1,20,'Thandol Span, Wetlands'),
+(20,1,1,20,'Dun Garok Digsite, Hillsbrad Foothills'),
+(21,3,1,20,'Southshore Fossil Field, Hillsbrad Foothills'),
+(22,1,1,30,'Aerie Peak Digsite, The Hinterlands'),
+(23,8,1,30,'Shadra\'Alor Digsite, The Hinterlands'),
+(24,8,1,30,'Altar of Zul Digsite, The Hinterlands'),
+(25,8,1,30,'Jintha\'Alor Lower City Digsite, The Hinterlands'),
+(26,8,1,30,'Jintha\'Alor Upper City Digsite, The Hinterlands'),
+(27,8,1,30,'Agol\'watha Digsite, The Hinterlands'),
+(144,1,1,44,'Hammertoe\'s Digsite, Badlands'),
+(146,1,1,44,'Tomb of the Watchers Digsite, Badlands'),
+(150,1,1,44,'Uldaman Entrance Digsite, Badlands'),
+(152,8,1,52,'Sunken Temple Digsite, Swamp of Sorrows'),
+(154,3,1,52,'Misty Reed Fossil Bank, Swamp of Sorrows'),
+(163,4,1,20,'Twilight Grove Digsite, Duskwood'),
+(165,3,1,20,'Vul\'Gol Fossil Bank, Duskwood'),
+(167,4,1,10,'Nazj\'vel Digsite, Darkshore'),
+(169,4,1,20,'Zoram Strand Digsite, Ashenvale'),
+(171,4,1,20,'Ruins of Ordil\'Aran, Ashenvale'),
+(173,4,1,20,'Ruins of Stardust, Ashenvale'),
+(175,4,1,20,'Forest Song Digsite, Ashenvale'),
+(177,4,1,25,'Stonetalon Peak, Stonetalon Mountains'),
+(179,4,1,25,'Ruins of Eldre\'Thar, Stonetalon Mountains'),
+(181,3,1,25,'Unearthed Grounds, Stonetalon Mountains'),
+(183,1,1,30,'Bael Modan Digsite, Southern Barrens'),
+(185,4,1,10,'Ruins of Eldarath, Azshara'),
+(187,4,1,10,'Ruins of Arkkoran, Azshara'),
+(189,3,1,15,'Lakeridge Highway Fossil Bank, Redridge Mountains'),
+(191,4,1,30,'Slitherblade Shore Digsite, Desolace'),
+(193,4,1,30,'Ethel Rethor Digsite, Desolace'),
+(195,3,1,30,'Valley of Bones, Desolace'),
+(197,4,1,30,'Mannoroc Coven Digsite, Desolace'),
+(199,3,1,30,'Kodo Graveyard, Desolace'),
+(201,4,1,30,'Sargeron Digsite, Desolace'),
+(203,3,1,54,'Red Reaches Fossil Bank, Blasted Lands'),
+(205,3,1,54,'Dreadmaul Fossil Field, Blasted Lands'),
+(207,1,1,47,'Grimsilt Digsite, Searing Gorge'),
+(209,1,1,47,'Pyrox Flats Digsite, Searing Gorge'),
+(211,1,1,49,'Western Ruins of Thaurissan, Burning Steppes'),
+(213,1,1,49,'Eastern Ruins of Thaurissan, Burning Steppes'),
+(215,3,1,49,'Terror Wing Fossil Field, Burning Steppes'),
+(217,8,1,40,'Zul\'Mashar Digsite, Eastern Plaguelands'),
+(219,4,1,40,'Quel\'Lithien Lodge Digsite, Eastern Plaguelands'),
+(221,3,1,40,'Infectis Scar Fossil Field, Eastern Plaguelands'),
+(223,8,1,25,'Eastern Zul\'Kunda Digsite, Stranglethorn Vale'),
+(225,8,1,25,'Western Zul\'Kunda Digsite, Stranglethorn Vale'),
+(227,8,1,25,'Bal\'lal Ruins Digsite, Stranglethorn Vale'),
+(229,8,1,25,'Balia\'mah Digsite, Stranglethorn Vale'),
+(231,8,1,25,'Ziata\'jai Digsite, Stranglethorn Vale'),
+(233,8,1,25,'Eastern Zul\'Mamwe Digsite, Stranglethorn Vale'),
+(235,8,1,25,'Western Zul\'Mamwe Digsite, Stranglethorn Vale'),
+(237,3,1,25,'Savage Coast Raptor Fields, Stranglethorn Vale'),
+(239,8,1,25,'Ruins of Aboraz, Stranglethorn Vale'),
+(241,8,1,25,'Ruins of Jubuwal, Stranglethorn Vale'),
+(243,8,1,25,'Gurubashi Arena Digsite, Stranglethorn Vale'),
+(245,8,1,25,'Nek\'mani Wellspring Digsite, Stranglethorn Vale'),
+(247,3,1,35,'Felstone Fossil Field, Western Plaguelands'),
+(249,3,1,35,'Northridge Fossil Field, Western Plaguelands'),
+(251,3,1,35,'Andorhal Fossil Bank, Western Plaguelands'),
+(259,3,1,35,'Wyrmbog Fossil Field, Dustwallow Marsh'),
+(261,3,1,35,'Quagmire Fossil Field, Dustwallow Marsh'),
+(279,4,1,35,'Dire Maul Digsite, Feralas'),
+(281,4,1,35,'Broken Commons Digsite, Feralas'),
+(283,4,1,35,'Ravenwind Digsite, Feralas'),
+(285,4,1,35,'Oneiros Digsite, Feralas'),
+(287,4,1,35,'Solarsal Digsite, Feralas'),
+(289,4,1,35,'Darkmist Digsite, Feralas'),
+(291,4,1,35,'South Isildien Digsite, Feralas'),
+(293,4,1,35,'North Isildien Digsite, Feralas'),
+(295,4,1,45,'Constellas Digsite, Felwood'),
+(297,4,1,45,'Morlos\'Aran Digsite, Felwood'),
+(299,4,1,45,'Jaedenar Digsite, Felwood'),
+(301,4,1,45,'Ironwood Digsite, Felwood'),
+(303,4,1,50,'Lake Kel\'Theril Digsite, Winterspring'),
+(305,4,1,50,'Owl Wing Thicket Digsite, Winterspring'),
+(307,4,1,50,'Frostwhisper Gorge Digsite, Winterspring'),
+(309,3,1,30,'Fields of Blood Fossil Bank, Southern Barrens'),
+(313,4,1,30,'Nightmare Scar Digsite, Southern Barrens'),
+(315,8,1,45,'Zul\'Farrak Digsite, Tanaris'),
+(317,8,1,45,'Broken Pillar Digsite, Tanaris'),
+(319,8,1,45,'Eastmoon Ruins Digsite, Tanaris'),
+(321,8,1,45,'Southmoon Ruins Digsite, Tanaris'),
+(323,3,1,45,'Dunemaul Fossil Ridge, Tanaris'),
+(325,3,1,45,'Abyssal Sands Fossil Ridge, Tanaris'),
+(327,3,1,50,'Lower Lakkari Tar Pits, Un\'Goro Crater'),
+(329,3,1,50,'Upper Lakkari Tar Pits, Un\'Goro Crater'),
+(331,3,1,50,'Terror Run Fossil Field, Un\'Goro Crater'),
+(333,3,1,50,'Screaming Reaches Fossil Field, Un\'Goro Crater'),
+(335,3,1,50,'Marshlands Fossil Bank, Un\'Goro Crater'),
+(337,4,1,55,'Southwind Village Digsite, Silithus'),
+(339,6,300,58,'Gor\'gaz Outpost Digsite, Hellfire Peninsula'),
+(341,6,300,58,'Zeth\'Gor Digsite, Hellfire Peninsula'),
+(343,6,300,58,'Hellfire Basin Digsite, Hellfire Peninsula'),
+(345,6,300,58,'Hellfire Citadel Digsite, Hellfire Peninsula'),
+(347,2,300,58,'Sha\'naar Digsite, Hellfire Peninsula'),
+(349,2,300,60,'Boha\'mu Ruins Digsite, Zangarmarsh'),
+(351,2,300,60,'Twin Spire Ruins Digsite, Zangarmarsh'),
+(353,2,300,67,'Ruins of Enkaat Digsite, Netherstorm'),
+(355,2,300,67,'Arklon Ruins Digsite, Netherstorm'),
+(357,2,300,67,'Ruins of Farahlon Digsite, Netherstorm'),
+(359,6,300,64,'Ancestral Grounds Digsite, Nagrand'),
+(363,6,300,64,'Sunspring Post Digsite, Nagrand'),
+(365,6,300,64,'Laughing Skull Digsite, Nagrand'),
+(367,6,300,64,'Burning Blade Digsite, Nagrand'),
+(369,2,300,64,'Halaa Digsite, Nagrand'),
+(371,6,300,62,'Grangol\'var Village Digsite, Terokkar Forest'),
+(373,2,300,62,'Tuurem Digsite, Terokkar Forest'),
+(375,6,300,62,'Bleeding Hollow Ruins Digsite, Terokkar Forest'),
+(377,6,300,62,'Bonechewer Ruins Digsite, Terokkar Forest'),
+(379,2,300,62,'Bone Wastes Digsite, Terokkar Forest'),
+(381,2,300,62,'East Auchindoun Digsite, Terokkar Forest'),
+(383,2,300,62,'West Auchindoun Digsite, Terokkar Forest'),
+(385,2,300,67,'Illidari Point Digsite, Shadowmoon Valley'),
+(387,2,300,67,'Coilskar Point Digsite, Shadowmoon Valley'),
+(391,2,300,67,'Ruins of Baa\'ri Digsite, Shadowmoon Valley'),
+(393,2,300,67,'Eclipse Point Digsite, Shadowmoon Valley'),
+(395,6,300,67,'Warden\'s Cage Digsite, Shadowmoon Valley'),
+(399,6,300,67,'Dragonmaw Fortress, Shadowmoon Valley'),
+(401,27,375,68,'Skorn Digsite, Howling Fjord'),
+(403,27,375,68,'Halgrind Digsite, Howling Fjord'),
+(405,27,375,68,'Wyrmskull Digsite, Howling Fjord'),
+(407,27,375,68,'Shield Hill Digsite, Howling Fjord'),
+(409,27,375,68,'Baleheim Digsite, Howling Fjord'),
+(411,27,375,68,'Nifflevar Digsite, Howling Fjord'),
+(413,27,375,68,'Gjalerbron Digsite, Howling Fjord'),
+(415,5,375,71,'Pit of Narjun Digsite, Dragonblight'),
+(417,4,375,71,'Moonrest Gardens Digsite, Dragonblight'),
+(419,5,375,68,'En\'kilah Digsite, Borean Tundra'),
+(421,5,375,74,'Kolramas Digsite, Zul\'Drak'),
+(423,4,375,68,'Riplash Ruins Digsite, Borean Tundra'),
+(425,4,375,77,'Violet Stand Digsite, Crystalsong Forest'),
+(427,4,375,77,'Ruins of Shandaral Digsite, Crystalsong Forest'),
+(429,8,375,74,'Altar of Sseratus Digsite, Zul\'Drak'),
+(431,8,375,74,'Zim\'Rhuk Digsite, Zul\'Drak'),
+(433,8,375,74,'Zol\'Heb Digsite, Zul\'Drak'),
+(435,8,375,74,'Altar of Quetz\'lun Digsite, Zul\'Drak'),
+(437,5,375,68,'Talramas Digsite, Borean Tundra'),
+(439,27,375,73,'Voldrune Digsite, Grizzly Hills'),
+(443,8,375,73,'Drakil\'Jin Ruins Digsite, Grizzly Hills'),
+(445,27,375,77,'Brunnhildar Village Digsite, The Storm Peaks'),
+(447,27,375,77,'Sifreldar Village Digsite, The Storm Peaks'),
+(449,27,375,77,'Valkyrion Digsite, The Storm Peaks'),
+(451,5,375,77,'Scourgeholme Digsite, Icecrown'),
+(455,27,375,77,'Ymirheim Digsite, Icecrown'),
+(457,27,375,77,'Jotunheim Digsite, Icecrown'),
+(459,27,375,77,'Njorndar Village Digsite, Icecrown'),
+(461,4,450,80,'Ruins of Lar\'donir Digsite, Mount Hyjal'),
+(463,4,450,80,'Shrine of Goldrinn Digsite, Mount Hyjal'),
+(465,4,450,80,'Grove of Aessina Digsite, Mount Hyjal'),
+(467,4,450,80,'Sanctuary of Malorne Digsite, Mount Hyjal'),
+(469,4,450,80,'Scorched Plain Digsite, Mount Hyjal'),
+(477,1,450,84,'Dunwald Ruins Digsite, Twilight Highlands'),
+(479,1,450,84,'Thundermar Ruins Digsite, Twilight Highlands'),
+(481,1,450,84,'Humboldt Conflagration Digsite, Twilight Highlands'),
+(485,7,450,83,'Khartut\'s Tomb Digsite, Uldum'),
+(487,7,450,83,'Tombs of the Precursors Digsite, Uldum'),
+(489,7,450,83,'Steps of Fate Digsite, Uldum'),
+(491,7,450,83,'Neferset Digsite, Uldum'),
+(493,7,450,83,'Orsis Digsite, Uldum'),
+(495,7,450,83,'Ruins of Ammon Digsite, Uldum'),
+(497,7,450,83,'Ruins of Khintaset Digsite, Uldum'),
+(499,7,450,83,'Temple of Uldum Digsite, Uldum'),
+(501,7,450,83,'Ruins of Ahmtul Digsite, Uldum'),
+(570,7,450,83,'River Delta Digsite, Uldum'),
+(572,7,450,83,'Cursed Landing Digsite, Uldum'),
+(574,7,450,83,'Keset Pass Digsite, Uldum'),
+(576,7,450,83,'Akhenet Fields Digsite, Uldum'),
+(578,7,450,83,'Obelisk of the Stars Digsite, Uldum'),
+(581,7,450,83,'Sahket Wastes Digsite, Uldum'),
+(583,7,450,83,'Schnottz\'s Landing, Uldum'),
+(587,5,375,77,'Pit of Fiends Digsite, Icecrown'),
+(589,5,375,68,'Sands of Nasam, Borean Tundra'),
+(615,5,375,40,'Terrorweb Tunnel Digsite, Eastern Plaguelands'),
+(617,5,375,40,'Plaguewood Digsite, Eastern Plaguelands');
+/*!40000 ALTER TABLE `archaeology_digsite` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed
